@@ -22,6 +22,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--cream);font-family:var(--cap);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--black)}
@@ -475,6 +476,7 @@ button.fr[hidden]{display:none}
 </div></div>
 
 <main>
+<span id="work" aria-hidden="true"></span>
 <section id="reel" data-leak>
   <div class="wrap">
     <div class="head">
@@ -548,6 +550,7 @@ button.fr[hidden]{display:none}
   </div>
 </section>
 
+<span id="services" aria-hidden="true"></span>
 <section id="make" style="padding-top:0">
   <div class="wrap">
     <div class="head">
@@ -648,11 +651,12 @@ button.fr[hidden]{display:none}
   </div>
 </section>
 
+<span id="contact" aria-hidden="true"></span>
 <section id="call" style="padding-top:0" class="brief" data-leak>
   <div class="wrap brief-grid">
     <div>
       <div class="lock"><span class="v">fill out</span><span class="rule"></span><h2 class="title">the call <span class="g">sheet.</span></h2></div>
-      <p class="lead">Five quick questions. At the end, your call sheet opens in your email app ready to send, and we reply within one business day to book your free 30-minute Creative Audit.</p>
+      <p class="lead">Five quick questions. Your call sheet comes straight to us, and you can book your free 30-minute Creative Audit right away.</p>
       <div class="contact">
         <span class="cap g">Or write directly</span>
         <div class="copyrow"><code id="email">hello@filtayrich.com</code><button class="mini" type="button" id="copyEmail">Copy</button></div>
@@ -698,7 +702,7 @@ button.fr[hidden]{display:none}
         <div class="q" data-step="5" hidden>
           <h3>that's a <span>wrap.</span></h3>
           <dl class="summary" id="summary"></dl>
-          <p style="color:var(--dim-cream);font-size:14px">Send it to hello@filtayrich.com and we’ll reply within one business day. If your email app doesn’t open, copy it instead.</p>
+          <p style="color:var(--dim-cream);font-size:14px">Pick a time for your free Creative Audit now, or we’ll reply within one business day.</p>
           <p id="sentMsg" class="cap" style="color:var(--gold-ink)" hidden>Sent. Check your inbox for our reply within one business day.</p>
           <div class="copyrow"><a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener" hidden>Pick a time for your audit <span class="arr">→</span></a><a class="btn" id="sendBrief" href="mailto:hello@filtayrich.com">Send call sheet <span class="arr">→</span></a><button type="button" class="btn ghost" id="copyBrief">Copy instead</button><button type="button" class="btn ghost" id="restart">Start over</button></div>
         </div>
