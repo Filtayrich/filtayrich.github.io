@@ -44,9 +44,9 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .title{font-family:var(--title);text-transform:lowercase;letter-spacing:-.055em;line-height:.84}
 .g{color:var(--gold)}
 .lock{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,16px)}
-.lock .v{writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(12px,1.4vw,20px)/1 var(--title);letter-spacing:-.02em;text-transform:lowercase;color:var(--gold);padding-block:.3em .9em}
+.lock .v{writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(11px,1.1vw,16px)/1 var(--title);letter-spacing:-.02em;text-transform:lowercase;color:var(--gold);padding-block:.3em .9em}
 .lock .rule{width:1px;background:var(--gold);opacity:.5;margin-block:.4em 1em}
-h2.title{font-size:clamp(58px,9.5vw,150px)}
+h2.title{font-size:clamp(46px,6.4vw,100px)}
 .btn{display:inline-flex;align-items:center;gap:12px;font:700 12px/1 var(--cap);letter-spacing:.22em;text-transform:uppercase;padding:19px 26px;border:1px solid var(--cream);background:var(--cream);color:var(--black);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .btn:hover{background:var(--gold);border-color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--cream)}
@@ -425,6 +425,46 @@ button.fr[hidden]{display:none}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .grain,.leak,.vf{display:none}
 }
+
+/* PROTOTYPE v2 additions */
+.hlogo{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,18px)}
+.hlogo .v{writing-mode:vertical-rl;transform:rotate(180deg);font:600 clamp(9px,1.05vw,15px)/1 var(--cap);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);padding-block:.4em 1.4em;text-align:center}
+.hlogo .w{font:400 clamp(60px,12.5vw,230px)/.8 var(--title);letter-spacing:-.06em;color:var(--cream);text-shadow:0 10px 60px rgba(0,0,0,.35);padding-bottom:.06em}
+.htag{font:400 clamp(22px,2.6vw,40px)/1 var(--title);letter-spacing:-.04em;text-transform:lowercase;color:var(--gold);margin-top:clamp(10px,1.4vw,20px)}
+.panel img{object-position:50% 30%}
+@media (max-width:760px){.tri{grid-template-columns:1fr;gap:0}.tri .panel:nth-child(n+2){display:none}.hlogo .w{font-size:14.2vw}}
+
+.proof{grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof div{padding:20px 14px 20px 0;gap:6px}
+.proof div + div{padding-left:14px}
+.proof b{font-size:clamp(30px,4vw,60px);white-space:nowrap}
+.proof .cap{font-size:10px;letter-spacing:.24em}
+.proof small{font-size:12.5px}
+@media (max-width:760px){.proof{grid-template-columns:repeat(4,minmax(0,1fr))}.proof div:nth-child(3){padding-left:10px;border-left:1px solid var(--rule)}.proof div:nth-child(n+3){border-top:0}.proof div{padding:16px 6px 16px 0;gap:4px}.proof div + div{padding-left:8px}.proof b{font-size:clamp(22px,6.4vw,30px)}.proof .cap{font-size:8px;letter-spacing:.14em}.proof small{font-size:10.5px;line-height:1.3}}
+
+@media (max-width:560px){.phone{width:min(240px,62vw);border-radius:34px;padding:8px}.phone .scr{border-radius:27px}}
+
+.makes{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.makes > *{padding:22px 22px 22px 0}
+.makes > * + *{padding-left:22px;border-left:1px solid var(--rule)}
+.makes .cap{color:var(--gold);align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 18px 4px 0}
+.makes b{display:block;font:400 clamp(22px,2.2vw,32px)/.92 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.makes b span{color:var(--gold)}
+.makes p{color:var(--dim);font-size:14px;margin-top:8px;max-width:36ch}
+@media (max-width:760px){.makes{grid-template-columns:1fr}.makes .cap{writing-mode:horizontal-tb;transform:none;padding:18px 0 4px}.makes > *{padding:14px 0}.makes > * + *{padding-left:0;border-left:0}.makes > div + div{border-top:1px solid var(--rule)}}
+
+.duo{padding-block:clamp(72px,9vw,130px)}
+.duo-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.duo h2.title{font-size:clamp(38px,4.2vw,64px)}
+.duo .lock{margin-bottom:clamp(22px,2.6vw,36px)}
+.duo .faq summary{font-size:clamp(19px,1.7vw,24px);padding-block:18px}
+.duo .faq details p{font-size:15px;padding-bottom:20px}
+.about{display:grid;gap:14px;align-content:start}
+.about .portrait{aspect-ratio:16/10}
+.about .portrait .mono{width:48px;height:48px}.about .portrait .mono b{font-size:22px}
+.about blockquote{margin:0;font:400 clamp(22px,2vw,30px)/1 var(--title);letter-spacing:-.045em;text-transform:lowercase}
+.about .ab{color:var(--dim);font-size:15px;max-width:52ch}
+@media (max-width:900px){.duo-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -451,10 +491,11 @@ button.fr[hidden]{display:none}
   </div>
   <div class="tease"><p class="cap" id="tease">Filtayrich Productions · New York · Est. 2013</p></div>
   <div class="wrap">
-    <div class="lock settle">
-      <span class="v">films</span><span class="rule"></span>
-      <h1 class="title">that <span class="g">sell.</span></h1>
+    <div class="hlogo settle">
+      <span class="v" aria-hidden="true">productions</span>
+      <h1 class="w" aria-label="Filtayrich Productions">filtayrich<span class="g">.</span></h1>
     </div>
+    <p class="htag settle d2">films that sell.</p>
     <div class="hero-foot settle d3">
       <p><b style="font-weight:600">Strategy, cinema and the numbers, under one roof.</b> We find the story, shoot it like it matters, and cut it to perform, for Tonal, Roc Nation, Foot Locker and the Knicks. <span>Est. 2013 · New York.</span></p>
       <div class="ctas"><a class="btn" href="#reel">See the work <span class="arr">→</span></a><a class="btn ghost" href="#call">Start a project</a></div>
@@ -464,10 +505,10 @@ button.fr[hidden]{display:none}
 
 <div class="wrap">
   <div class="proof" aria-label="Results">
-    <div><b data-n="1" data-suf="M+">1M<i>+</i></b><span class="cap">Organic views</span><small>Tonal Fitness, 10K+ likes and 600+ comments a post</small></div>
-    <div><b data-n="10" data-suf="x">10<i>x</i></b><span class="cap">Audience growth</span><small>Aaptiv, 10K to 100K subscribers in four months</small></div>
-    <div><b data-n="1" data-pre="$" data-suf="M+">$1M<i>+</i></b><span class="cap">Ad spend earned</span><small>Truebill ad with a CTR so strong the budget scaled past $1M</small></div>
-    <div><b data-n="50" data-suf="+">50<i>+</i></b><span class="cap">Brands served</span><small>13+ years of production in New York, since 2013</small></div>
+    <div><b data-n="1000000" data-f="big">1M<i>+</i></b><span class="cap">Organic views</span><small>Tonal</small></div>
+    <div><b data-n="10" data-f="x">10<i>x</i></b><span class="cap">Audience growth</span><small>Aaptiv, in 4 months</small></div>
+    <div><b data-n="1000000" data-f="big" data-pre="$">$1M<i>+</i></b><span class="cap">Ad spend earned</span><small>Truebill</small></div>
+    <div><b data-n="50" data-f="plus">50<i>+</i></b><span class="cap">Brands served</span><small>Since 2013</small></div>
   </div>
 </div>
 <div class="marq" aria-label="Clients"><div class="run">
@@ -551,16 +592,13 @@ button.fr[hidden]{display:none}
 </section>
 
 <span id="services" aria-hidden="true"></span>
-<section id="make" style="padding-top:0">
+<section id="make" style="padding-block:0 clamp(72px,9vw,130px)">
   <div class="wrap">
-    <div class="head">
-      <div class="lock"><span class="v">what we</span><span class="rule"></span><h2 class="title">make <span class="g">for brands.</span></h2></div>
-      <p class="side">Three things, done properly. Each shown in the frame it lives in. Music videos are still where our heart is, and you'll find them in the work.</p>
-    </div>
-    <div class="formats">
-      <a class="fmt a" href="#call" data-media><video src="media/roble.mp4" poster="media/roble-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="ar">2.39:1 · Campaigns</span><h3>campaign <span class="g">production.</span></h3><p>Concept, creative direction and cinematic production for launches, brand films and commercials.</p><span class="for">Knicks × Extra Butter · Foot Locker · Fever-Tree</span></a>
-      <a class="fmt b" href="#call" data-media><img src="media/v-brompton.jpg" alt=""><span class="ar">9:16 · Performance</span><h3>performance <span class="g">creative.</span></h3><p>Platform-native ads with multiple hooks and variations, built to test, learn and scale on Meta and beyond.</p><span class="for">Truebill · Tonal · Aaptiv · Lose It!</span></a>
-      <a class="fmt c" href="#call" data-media><img src="media/w-set2.jpg" alt=""><span class="ar">16:9 · People</span><h3>founder &amp; brand <span class="g">stories.</span></h3><p>Interviews, speaker content, podcasts and live events that make expertise easy to trust.</p><span class="for">Tara Reid · Melani Moi · Elevate</span></a>
+    <div class="makes">
+      <span class="cap">What we make</span>
+      <div><b>campaign <span>production.</span></b><p>Launches, brand films and commercials.</p></div>
+      <div><b>performance <span>creative.</span></b><p>Ads with hooks and variations, built to test and scale.</p></div>
+      <div><b>founder &amp; brand <span>stories.</span></b><p>Interviews, speakers, podcasts and live events.</p></div>
     </div>
   </div>
 </section>
@@ -580,21 +618,6 @@ button.fr[hidden]{display:none}
   </div>
 </section>
 
-<section id="director">
-  <div class="wrap director">
-    <div class="portrait" data-media><img src="media/w-set.jpg" alt="Filtayrich on set: a blue-lit studio with a jib, lights and a performer on a mat" style="object-position:40% 50%"><div class="mono"><b>F<span class="g">r</span></b></div></div>
-    <div>
-      <p class="cap g">The studio · Shauntay Pitts, founder</p>
-      <blockquote style="margin-top:20px">one point of contact, from the first idea to the final <span class="g">cut.</span></blockquote>
-      <div class="body">
-        <p>Filtayrich is an independent New York production studio founded in 2013 by producer, director and editor Shauntay Pitts. Shauntay has led creative for 50+ brands: as Creative Lead at Aaptiv through two rebrands, producer on a Roc Nation artist debut, and director, DP and editor for Tonal, the Knicks and Foot Locker.</p>
-        <p>It started at fifteen, watching music videos and seeing more in the song than what made it to screen. That instinct for story now drives every brief, backed by the strategy and the numbers.</p>
-        <p>Small by design, built to scale. Each crew comes from New York's best freelance specialists and is sized to the job, from a single edit to a multi-day campaign.</p>
-        <div class="creds"><span>Strategy</span><span>Direction</span><span>Cinematography</span><span>Editing</span><span>Performance creative</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="pricing" class="day">
   <div class="wrap">
@@ -639,17 +662,7 @@ button.fr[hidden]{display:none}
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><div class="lock"><span class="v">before</span><span class="rule"></span><h2 class="title">you <span class="g">ask.</span></h2></div></div>
-    <div class="faq">
-      <details><summary>do you run the ads too?</summary><p>We script, shoot and cut the creative, then set up your campaigns in Meta Ads Manager or hand off to your media buyer. We can also run paid strategy with you on ongoing partnerships.</p></details>
-      <details><summary>do i need a big budget?</summary><p>Not to start. You can book a director for $850 a day, or launch with a hero film and six social edits for $2.5K, and crews scale up from there. Tell us what you have to work with and we’ll show you the strongest way to spend it.</p></details>
-      <details><summary>how fast can we shoot?</summary><p>Focused projects can deliver in two to three weeks. Campaigns usually go from concept to launch in four to six.</p></details>
-      <details><summary>what happens on the creative audit?</summary><p>Thirty minutes. We listen, give two or three honest notes on your current content, and map out what working together could look like. You get a one-page proposal within 24 hours.</p></details>
-    </div>
-  </div>
-</section>
+
 
 <span id="contact" aria-hidden="true"></span>
 <section id="call" style="padding-top:0" class="brief" data-leak>
@@ -715,6 +728,29 @@ button.fr[hidden]{display:none}
     </form>
   </div>
 </section>
+
+<section id="faq" class="duo">
+  <span id="director" aria-hidden="true"></span>
+  <div class="wrap duo-grid">
+    <div>
+      <div class="lock"><span class="v">before</span><span class="rule"></span><h2 class="title">you <span class="g">ask.</span></h2></div>
+      <div class="faq">
+      <details><summary>do you run the ads too?</summary><p>We script, shoot and cut the creative, then set up your campaigns in Meta Ads Manager or hand off to your media buyer. We can also run paid strategy with you on ongoing partnerships.</p></details>
+      <details><summary>do i need a big budget?</summary><p>Not to start. You can book a director for $850 a day, or launch with a hero film and six social edits for $2.5K, and crews scale up from there. Tell us what you have to work with and we’ll show you the strongest way to spend it.</p></details>
+      <details><summary>how fast can we shoot?</summary><p>Focused projects can deliver in two to three weeks. Campaigns usually go from concept to launch in four to six.</p></details>
+      <details><summary>what happens on the creative audit?</summary><p>Thirty minutes. We listen, give two or three honest notes on your current content, and map out what working together could look like. You get a one-page proposal within 24 hours.</p></details>
+      </div>
+    </div>
+    <div class="about">
+      <div class="lock"><span class="v">who's</span><span class="rule"></span><h2 class="title">behind <span class="g">it.</span></h2></div>
+      <div class="portrait" data-media><img src="media/w-set.jpg" alt="Filtayrich on set: a blue-lit studio with a jib, lights and a performer on a mat" style="object-position:40% 50%"><div class="mono"><b>F<span class="g">r</span></b></div></div>
+      <p class="cap g">Shauntay Pitts, founder · Est. 2013</p>
+      <blockquote>one point of contact, from the first idea to the final <span class="g">cut.</span></blockquote>
+      <p class="ab">Producer, director and editor. Creative Lead at Aaptiv through two rebrands, producer on a Roc Nation artist debut, and director, DP and editor for Tonal, the Knicks and Foot Locker. 50+ brands, crews sized to the job.</p>
+      <div class="creds"><span>Strategy</span><span>Direction</span><span>Cinematography</span><span>Editing</span></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="endcard">
@@ -747,7 +783,9 @@ try {
 
 /* HERO: three cameras, cross-cut */
 const sets = [['v-soul','v-tonal-run','v-goodform','v-tara','v-iheart'], ['w-rocnation','v-brompton','w-fevertree','v-today','v-bgc'], ['v-tonal-live','v-lvtd','w-footlocker','v-elevate','v-brothers']].map(a => a.map(M));
-const panels = [...document.querySelectorAll('#tri .panel')];
+const narrow = matchMedia('(max-width:760px)').matches;
+if (narrow) sets.splice(0, 3, sets.flat());
+const panels = [...document.querySelectorAll('#tri .panel')].slice(0, sets.length);
 panels.forEach((p, i) => sets[i].forEach((src, k) => { const im = new Image(); im.src = src; im.alt = ''; if (k === 0) im.className = 'on'; p.prepend(im); }));
 const idx = [0, 0, 0];
 function cut(i, flash) {
@@ -760,7 +798,7 @@ const teases = ['Filtayrich Productions · New York · Est. 2013', 'Creative str
 let beat = 0;
 if (!reduce) setInterval(() => {
   beat++;
-  const i = beat % 3; cut(i, beat % 4 === 0);
+  const i = beat % panels.length; cut(i, beat % 4 === 0);
   if (beat % 3 === 0) document.getElementById('tease').textContent = teases[(beat / 3) % teases.length];
 }, 1400);
 
@@ -779,12 +817,17 @@ if (!reduce && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target)) { seen.add(e.target); leak.classList.remove('go'); void leak.offsetWidth; leak.classList.add('go'); } }), { threshold: .25 });
   document.querySelectorAll('[data-leak]').forEach(s => io.observe(s));
   /* count-up proof (resting state already shows the final numbers) */
+  const fmtN = (v, f, pre, done) => {
+    if (f === 'x') return pre + Math.max(1, Math.round(v)) + '<i>x</i>';
+    if (f === 'big') { const t = v >= 1e6 ? '1M' : v >= 1000 ? Math.floor(v / 1000) + 'K' : Math.round(v); return pre + t + (done ? '<i>+</i>' : ''); }
+    return pre + Math.round(v) + (done ? '<i>+</i>' : '');
+  };
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
-    const el = e.target, end = +el.dataset.n, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
-    const st = t => { const p = Math.min(1, (t - t0) / 1200), v = Math.max(1, Math.round(end * (1 - Math.pow(1 - p, 3)))); el.innerHTML = pre + v + '<i>' + suf.replace(/^M/, '') + '</i>'; if (suf.startsWith('M')) el.innerHTML = pre + v + 'M<i>+</i>'; if (p < 1) requestAnimationFrame(st); };
-    requestAnimationFrame(st);
-  }), { threshold: .6 });
+    const el = e.target, end = +el.dataset.n, f = el.dataset.f, pre = el.dataset.pre || '', t0 = performance.now(), dur = 1800;
+    const st = t => { const p = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - p, 4)); el.innerHTML = fmtN(p < 1 ? v : end, f, pre, p >= 1); if (p < 1) requestAnimationFrame(st); };
+    el.innerHTML = fmtN(0, f, pre, false); setTimeout(() => requestAnimationFrame(st), 150 * [...el.closest('.proof').children].indexOf(el.parentElement));
+  }), { threshold: .5 });
   document.querySelectorAll('[data-n]').forEach(el => cio.observe(el));
 }
 
