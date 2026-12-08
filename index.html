@@ -1,461 +1,1029 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Filtayrich Productions — Your Creative Partner</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filtayrich Studio</title>
+<meta name="description" content="Filtayrich Productions is an independent New York studio, est. 2013, making campaign production, performance creative and founder stories for brands like Tonal, Roc Nation, Foot Locker and the Knicks.">
+<meta name="theme-color" content="#0B0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
 <style>
-  :root { --black:#0a0a0a; --white:#f5f2ec; --gold:#c9a84c; --gold-light:#e8c96a; --gray:#1a1a1a; --mid:#888; }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
-  .cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference;}
-  .cursor-ring{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease,width .3s,height .3s;opacity:.6;}
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 48px;display:flex;justify-content:space-between;align-items:center;}
-  nav::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.95) 0%,transparent 100%);z-index:-1;}
-  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.15em;color:var(--white);text-decoration:none;}
-  .nav-logo span{color:var(--gold);}
-  .nav-links{display:flex;gap:40px;list-style:none;}
-  .nav-links a{color:var(--mid);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:color .3s;}
-  .nav-links a:hover{color:var(--gold);}
-  .nav-cta{background:var(--gold);color:var(--black)!important;padding:10px 24px;font-weight:500!important;font-size:11px!important;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .3s;}
-  .nav-cta:hover{background:var(--gold-light)!important;color:var(--black)!important;}
-  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
-  .reveal.visible{opacity:1;transform:translateY(0);}
+/* Layout: the site plays like a trailer. Cross-cut triptych open, a live ad feed, a grade you can drag, a reel you can scrub, then daylight for the deal. Filtayrich Film system: film-black, cream, champagne, graded teal. */
+:root{
+  --black:#0B0A0A; --black-2:#161413; --cream:#F2EBDD; --cream-2:#E6DECD;
+  --gold:#D6B26A; --gold-ink:#7A5A1E; --teal:#12302B; --leak:#E8823A;
+  --dim:#A39C90; --dim-cream:#5E574C; --rule:#2A2725; --rule-cream:#CFC6B4;
+  --title:"Archivo Black","Archivo","Arial Black",sans-serif;
+  --cap:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:var(--cap);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--black)}
+a{color:inherit} img{display:block} p{margin:0}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
 
-  /* HERO */
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden;}
-  .hero-bg{position:absolute;inset:0;background-image:url('images/hero.jpg');background-size:cover;background-position:center;opacity:0.4;}  
-  .hero-eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:fadeUp .8s ease .3s forwards;}
-  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,11vw,160px);line-height:.92;letter-spacing:.02em;max-width:900px;opacity:0;animation:fadeUp .9s ease .5s forwards;}
-  .hero-title em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:.85em;}
-  .hero-sub{font-size:16px;color:var(--mid);max-width:480px;line-height:1.7;margin-top:32px;opacity:0;animation:fadeUp .9s ease .7s forwards;}
-  .hero-actions{display:flex;gap:20px;align-items:center;margin-top:48px;opacity:0;animation:fadeUp .9s ease .9s forwards;}
-  .btn-primary{background:var(--gold);color:var(--black);padding:16px 36px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;}
-  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
-  .btn-ghost{color:var(--white);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;transition:color .3s,border-color .3s;}
-  .btn-ghost:hover{color:var(--gold);border-color:var(--gold);}
-  .hero-scroll{position:absolute;right:48px;bottom:80px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:12px;opacity:0;animation:fadeIn 1s ease 1.4s forwards;}
-  .hero-scroll::after{content:'';width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);display:block;}
+/* film grain + light leak overlays */
+.grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.07;background-image:var(--noise);animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.leak{position:fixed;inset:0;z-index:79;pointer-events:none;opacity:0;background:radial-gradient(60% 80% at 100% 10%,var(--leak),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,236,200,.8),transparent 70%);mix-blend-mode:screen}
+.leak.go{animation:leak 1.1s ease-out}
+@keyframes leak{0%{opacity:0}18%{opacity:.55}100%{opacity:0}}
 
-  /* MARQUEE */
-  .marquee-wrap{overflow:hidden;background:var(--gold);padding:14px 0;}
-  .marquee-track{display:flex;animation:marquee 20s linear infinite;width:max-content;}
-  .marquee-item{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.2em;color:var(--black);padding:0 40px;white-space:nowrap;}
-  .marquee-dot{color:var(--black);opacity:.4;font-size:20px;line-height:1;padding-right:40px;}
+/* type */
+.cap{font:600 11.5px/1.5 var(--cap);letter-spacing:.32em;text-transform:uppercase}
+.cap.g{color:var(--gold)}
+.title{font-family:var(--title);text-transform:lowercase;letter-spacing:-.055em;line-height:.84}
+.g{color:var(--gold)}
+.lock{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,16px)}
+.lock .v{writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(12px,1.4vw,20px)/1 var(--title);letter-spacing:-.02em;text-transform:lowercase;color:var(--gold);padding-block:.3em .9em}
+.lock .rule{width:1px;background:var(--gold);opacity:.5;margin-block:.4em 1em}
+h2.title{font-size:clamp(58px,9.5vw,150px)}
+.btn{display:inline-flex;align-items:center;gap:12px;font:700 12px/1 var(--cap);letter-spacing:.22em;text-transform:uppercase;padding:19px 26px;border:1px solid var(--cream);background:var(--cream);color:var(--black);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn.ghost:hover{background:var(--cream);color:var(--black)}
+.btn .arr{transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}
 
-  /* STATS */
-  .stats-section{padding:80px 48px;border-bottom:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
-  .stat-block{background:var(--gray);padding:48px 40px;text-align:center;}
-  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,80px);color:var(--gold);line-height:1;}
-  .stat-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-top:8px;line-height:1.5;}
+/* nav */
+nav.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:70;mix-blend-mode:difference;color:#fff}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.logo{display:flex;align-items:stretch;gap:7px;text-decoration:none}
+.logo .v{writing-mode:vertical-rl;transform:rotate(180deg);font:500 6.5px/1 var(--cap);letter-spacing:.38em}
+.logo .w{font:400 28px/.82 var(--title);letter-spacing:-.055em;padding-bottom:2px}
+.links{display:flex;align-items:center;gap:28px}
+.links a{font:600 11px var(--cap);letter-spacing:.26em;text-transform:uppercase;text-decoration:none}
+.links a.book{border:1px solid #fff;padding:11px 15px}
+.counter{font:500 11px var(--cap);letter-spacing:.18em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:900px){.links a:not(.book){display:none}}
+@media (max-width:560px){.counter{display:none}}
 
-  /* CLIENTS */
-  .clients-section{padding:80px 48px;border-bottom:1px solid rgba(255,255,255,.06);}
-  .clients-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid);margin-bottom:40px;}
-  .clients-grid{display:flex;flex-wrap:wrap;}
-  .client-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,48px);letter-spacing:.05em;color:rgba(245,242,236,.15);transition:color .3s;padding-right:48px;padding-bottom:8px;}
-  .client-name:hover{color:var(--gold);}
+/* HERO: cross-cut triptych */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;align-content:end;overflow:hidden;isolation:isolate;padding-block:120px 36px}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;z-index:-2}
+.panel{position:relative;overflow:hidden;background:var(--black-2)}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .08s linear}
+.panel img.on{opacity:1;animation:slowzoom 5s linear forwards}
+@keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1.0)}}
+.panel::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.panel.flash::after{animation:flash .35s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,10,.55) 0%,rgba(11,10,10,.15) 30%,rgba(11,10,10,.35) 60%,rgba(11,10,10,.95) 100%),radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(0,0,0,.55))}
+.hero .tease{position:absolute;top:96px;left:0;right:0;text-align:center}
+.hero .tease .cap{color:var(--cream);opacity:.85}
+.hero h1{font-size:clamp(84px,17.5vw,300px);color:var(--cream);text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.hero .lock .v{font-size:clamp(18px,3vw,46px);color:var(--gold)}
+.settle{animation:settle 1.8s var(--ease) both}
+.settle.d2{animation-delay:.3s}.settle.d3{animation-delay:.6s}
+@keyframes settle{from{filter:blur(16px);transform:scale(1.05)}to{filter:none;transform:none}}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:28px}
+.hero-foot p{max-width:48ch;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.hero-foot p span{color:var(--dim)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.slate{position:absolute;bottom:10px;left:12px;font:600 9px var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.75;z-index:2}
+@media (max-width:760px){.tri{grid-template-columns:1fr 1fr}.tri .panel:nth-child(3){display:none}.hero-foot{grid-template-columns:1fr}}
 
-  /* SERVICES */
-  .services-section{padding:120px 48px;}
-  .section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px;flex-wrap:wrap;gap:24px;}
-  .section-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
-  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:.03em;}
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
-  .service-card{background:var(--gray);padding:48px 40px;position:relative;overflow:hidden;transition:background .4s;}
-  .service-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
-  .service-card:hover{background:#222;}
-  .service-card:hover::before{transform:scaleX(1);}
-  .service-num{font-family:'Bebas Neue',sans-serif;font-size:64px;color:rgba(201,168,76,.12);line-height:1;margin-bottom:24px;}
-  .service-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.05em;margin-bottom:16px;}
-  .service-desc{font-size:14px;color:var(--mid);line-height:1.8;}
-  .service-tag{display:inline-block;margin-top:24px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.3);padding:6px 14px;}
+/* PROOF numbers */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.proof div{padding:30px 20px 30px 0;display:grid;gap:10px;align-content:start}
+.proof div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.proof b{font:400 clamp(52px,7vw,112px)/.82 var(--title);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.proof b i{font-style:normal;color:var(--gold)}
+.proof small{font-size:13.5px;color:var(--dim);line-height:1.45}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div:nth-child(3){padding-left:0;border-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.marq{overflow:hidden;border-bottom:1px solid var(--rule);padding-block:20px}
+.marq .run{display:inline-flex;gap:48px;white-space:nowrap;width:max-content;animation:slide 50s linear infinite}
+.marq span{font:400 clamp(26px,3vw,44px)/1 var(--title);letter-spacing:-.045em;text-transform:lowercase;color:var(--dim);display:inline-flex;gap:48px;align-items:center}
+.marq span::after{content:"";width:9px;height:9px;background:var(--gold);border-radius:50%}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-  /* METHOD */
-  .method-section{padding:120px 48px;background:var(--gray);position:relative;overflow:hidden;}
-  .method-section::before{content:'RICH\ACONTENT\AMETHOD';white-space:pre;font-family:'Bebas Neue',sans-serif;font-size:18vw;line-height:.85;color:rgba(201,168,76,.03);position:absolute;right:-2%;top:50%;transform:translateY(-50%);pointer-events:none;}
-  .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-  .method-steps{display:flex;flex-direction:column;}
-  .method-step{padding:32px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:32px;align-items:flex-start;}
-  .step-num{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--gold);opacity:.5;line-height:1;min-width:48px;}
-  .step-content h4{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em;margin-bottom:8px;}
-  .step-content p{font-size:14px;color:var(--mid);line-height:1.7;}
-  .method-stat-block{background:var(--black);padding:56px 48px;text-align:center;border:1px solid rgba(201,168,76,.15);}
-  .stat-big{font-family:'Bebas Neue',sans-serif;font-size:100px;color:var(--gold);line-height:1;letter-spacing:-.02em;}
-  .stat-lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-top:8px;}
-  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;}
-  .stat-mini{background:rgba(201,168,76,.06);padding:24px;text-align:center;}
-  .stat-mini-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);}
-  .stat-mini-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-top:4px;}
+section{padding-block:clamp(96px,12vw,180px);position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(44px,5vw,80px)}
+.head .side{max-width:42ch;color:var(--dim);font-size:16.5px}
 
-  /* WORK GRID */
-  .work-section{padding:120px 48px;}
-  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
-  .work-item{aspect-ratio:4/3;background:var(--gray);position:relative;overflow:hidden;text-decoration:none;display:block;}
-  .work-item.large{grid-column:span 1;}
-  .work-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:60px;letter-spacing:.05em;color:rgba(255,255,255,.04);transition:transform .6s ease;background:linear-gradient(135deg,#1a1a1a,#111);}
-  .work-item:hover .work-bg{transform:scale(1.05);}
-  .work-item-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,transparent 60%);}
-  .work-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
-  .work-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,2.5vw,30px);letter-spacing:.03em;line-height:1.1;color:var(--white);}
-  .work-meta{font-size:12px;color:var(--mid);margin-top:6px;}
-  .work-accent{position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .4s ease;}
-  .work-item:hover .work-accent{transform:scaleY(1);}
-  .work-arrow{position:absolute;top:28px;right:28px;width:40px;height:40px;border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;opacity:0;transition:opacity .3s,background .3s;}
-  .work-item:hover .work-arrow{opacity:1;background:rgba(201,168,76,.1);}
+/* FEED: the thumb-stop */
+.feed-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.phone{position:relative;width:min(340px,78vw);aspect-ratio:9/19;border-radius:44px;background:#050505;padding:11px;box-shadow:0 0 0 1px #2c2926,0 60px 120px -40px rgba(214,178,106,.35),0 40px 80px -30px #000}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000}
+.ftrack{position:absolute;inset:0;transition:transform .7s var(--ease)}
+.ad{position:absolute;left:0;right:0;height:100%}
+.ad img{width:100%;height:100%;object-fit:cover}
+.ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px 12px}
+.bars{display:flex;gap:3px}.bars i{flex:1;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
+.who{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 11px var(--cap);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.who em{font-style:normal;font-weight:500;opacity:.8}
+.who .av{width:26px;height:26px;border-radius:50%;background:var(--black);border:1px solid var(--gold);display:grid;place-items:center;font:400 11px var(--title);letter-spacing:-.05em;color:var(--cream)}
+.cta-bar{pointer-events:auto;text-decoration:none;display:flex;justify-content:space-between;align-items:center;background:rgba(242,235,221,.94);color:var(--black);padding:11px 12px;border-radius:8px;font:700 11px var(--cap);letter-spacing:.06em}
+.side-ic{position:absolute;right:10px;bottom:76px;display:grid;gap:14px;justify-items:center}
+.side-ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.side-ic .heart.hit{fill:var(--leak);stroke:var(--leak);animation:pop .4s var(--ease)}
+@keyframes pop{50%{transform:scale(1.35)}}
+.feed-ctrl{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.mini{all:unset;cursor:pointer;font:600 10px var(--cap);letter-spacing:.24em;text-transform:uppercase;padding:9px 13px;border:1px solid var(--rule);color:var(--cream)}
+.mini:hover{border-color:var(--cream)}
+.mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.notes{display:grid;gap:30px}
+.note{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--rule)}
+.note b{font:400 clamp(26px,2.4vw,36px)/.9 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.note p{color:var(--dim);font-size:15px}
+.note.r{text-align:right}
+.note .t{font:600 10.5px var(--cap);letter-spacing:.3em;color:var(--gold)}
+@media (max-width:980px){.feed-grid{grid-template-columns:1fr;justify-items:center}.notes{width:100%;grid-template-columns:1fr 1fr}.note.r{text-align:left}}
+@media (max-width:520px){.notes{grid-template-columns:1fr}}
 
-  /* CONTACT */
-  .contact-section{padding:140px 48px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;border-top:1px solid rgba(255,255,255,.06);}
-  .contact-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,100px);line-height:.95;letter-spacing:.02em;margin-bottom:32px;}
-  .contact-left h2 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);}
-  .contact-left p{font-size:15px;color:var(--mid);line-height:1.8;max-width:360px;}
-  .contact-email-block{margin-top:48px;}
-  .contact-email-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
-  .contact-email{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(245,242,236,.2);padding-bottom:4px;transition:color .3s,border-color .3s;}
-  .contact-email:hover{color:var(--gold);border-color:var(--gold);}
-  .contact-form{display:flex;flex-direction:column;gap:16px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .form-group{display:flex;flex-direction:column;gap:8px;}
-  .form-group label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--mid);}
-  .form-group input,.form-group select,.form-group textarea{background:var(--gray);border:1px solid rgba(255,255,255,.08);color:var(--white);padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border-color .3s;-webkit-appearance:none;}
-  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
-  .form-group textarea{min-height:120px;resize:vertical;}
-  .form-group select option{background:var(--gray);}
-  .form-submit{background:var(--gold);color:var(--black);border:none;padding:18px 40px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:none;transition:background .3s,transform .2s;margin-top:8px;align-self:flex-start;}
-  .form-submit:hover{background:var(--gold-light);transform:translateY(-2px);}
+/* GRADE slider */
+.grade{position:relative;aspect-ratio:2.39/1;max-width:100%;overflow:hidden;background:#000;cursor:ew-resize;user-select:none;touch-action:pan-y}
+.grade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.grade .log{filter:contrast(.62) saturate(.28) brightness(1.18) sepia(.08)}
+.grade .graded{filter:contrast(1.12) saturate(1.15) brightness(.96);clip-path:inset(0 0 0 var(--x,50%))}
+.grade .tint{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%));background:linear-gradient(180deg,rgba(18,48,43,.35),rgba(232,130,58,.12));mix-blend-mode:soft-light;pointer-events:none}
+.grade .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:var(--cream);pointer-events:none}
+.grade .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--cream);color:var(--black);font:700 12px var(--cap);padding:12px 10px;letter-spacing:.1em;white-space:nowrap}
+.grade .lab{position:absolute;top:14px;font:600 10px var(--cap);letter-spacing:.3em;color:var(--cream);text-shadow:0 1px 6px #000;pointer-events:none}
+.grade .lab.l{left:16px}.grade .lab.r{right:16px;color:var(--gold)}
+.grade input{position:absolute;inset:auto 0 0 0;width:100%;opacity:0;height:100%;cursor:ew-resize}
+.grade-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--dim);font-size:14px}
 
-  footer{background:#050505;padding:60px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;border-top:1px solid rgba(255,255,255,.04);}
-  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.1em;color:var(--white);text-decoration:none;}
-  .footer-logo span{color:var(--gold);}
-  .footer-links{display:flex;gap:32px;list-style:none;}
-  .footer-links a{color:var(--mid);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:color .3s;}
-  .footer-links a:hover{color:var(--gold);}
-  .footer-copy{font-size:11px;color:rgba(136,136,136,.5);letter-spacing:.1em;}
+/* REEL: scrub-able strip */
+.reel{position:relative;margin-top:8px;padding-block:28px;background:#050505;border-block:1px solid var(--rule)}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 14px,#2a2522 14px 26px);opacity:.9}
+.reel::before{top:8px}.reel::after{bottom:8px}
+.rtrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:var(--gl) var(--gr);scrollbar-width:none;cursor:grab}
+.rtrack::-webkit-scrollbar{display:none}
+.rtrack.drag{cursor:grabbing;scroll-snap-type:none}
+.fr{flex:none;height:min(62vh,560px);position:relative;scroll-snap-align:start;overflow:hidden;background:var(--black-2)}
+.fr.v{aspect-ratio:9/16}.fr.w{aspect-ratio:16/9}.fr.c{aspect-ratio:3/4}
+.fr img,.fr video{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease);pointer-events:none;display:block}
+.fr:hover img,.fr:hover video{transform:scale(1.05)}
+a.fr{text-decoration:none;color:var(--cream)}
+.fr.v,.fr.w{isolation:isolate}
+.fr.v::before,.fr.w::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 26%,transparent 58%,rgba(0,0,0,.8));pointer-events:none}
+.fr .lbl,.fr .met{z-index:2}
+.fr .met{position:absolute;left:14px;top:12px;right:14px;display:grid;gap:4px}
+.fr .met b{font:400 clamp(30px,3vw,46px)/.86 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.fr .met small{font:600 9.5px var(--cap);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.fr .go{position:absolute;right:12px;top:12px;z-index:2;font:700 9px var(--cap);letter-spacing:.24em;padding:7px 9px;border:1px solid rgba(242,235,221,.6);opacity:0;transform:translateY(-4px);transition:.35s var(--ease)}
+.fr:hover .go,.fr:focus-visible .go{opacity:1;transform:none}
+.ad video{width:100%;height:100%;object-fit:cover}
+.fmt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85) brightness(.72)}
+.fr .lbl{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;font:600 9.5px var(--cap);letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.fr.card{display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.fr.card.t1{background:var(--teal)}.fr.card.t2{background:var(--cream);color:var(--black)}.fr.card.t3{background:#1E1B18}.fr.card.t4{background:var(--gold);color:var(--black)}
+.fr.card b{font:400 clamp(44px,5vw,76px)/.84 var(--title);letter-spacing:-.055em;text-transform:lowercase}
+.fr.card .res{font:400 clamp(30px,3vw,46px)/.9 var(--title);letter-spacing:-.05em}
+.fr.card small{font:600 10px var(--cap);letter-spacing:.26em;text-transform:uppercase;opacity:.8}
+.reel-hint{display:flex;justify-content:space-between;gap:16px;margin-top:14px;color:var(--dim);font-size:13px}
 
-  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  @media(max-width:900px){
-    nav{padding:24px;} .hero{padding:0 24px 60px;} .hero-scroll{display:none;} .nav-links,.nav-cta{display:none;}
-    .stats-section{grid-template-columns:1fr 1fr;padding:40px 24px;}
-    .clients-section,.services-section,.work-section,.method-section{padding:80px 24px;}
-    .services-grid{grid-template-columns:1fr;} .work-grid{grid-template-columns:1fr;} .work-item.large{grid-column:span 1;}
-    .method-grid{grid-template-columns:1fr;gap:48px;} .contact-section{grid-template-columns:1fr;gap:60px;padding:80px 24px;}
-    .form-row{grid-template-columns:1fr;} footer{padding:40px 24px;flex-direction:column;align-items:flex-start;}
-  }
+button.fr{all:unset;box-sizing:border-box;flex:none;height:min(62vh,560px);position:relative;scroll-snap-align:start;overflow:hidden;background:var(--black-2);cursor:pointer;color:var(--cream)}
+button.fr.v{aspect-ratio:9/16}button.fr.w{aspect-ratio:16/9}
+button.fr:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fr .lbl span:first-child{text-transform:capitalize}
+
+/* THEATER: a reel frame expands into a screening room */
+.theater{position:fixed;inset:0;z-index:85;display:none;background:rgba(5,5,5,0);transition:background .5s}
+.theater.open{display:block;background:rgba(5,5,5,.97)}
+.theater .bar{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:3;transition:transform .7s var(--ease)}
+.theater .bar.t{top:0;transform:translateY(-100%)}.theater .bar.b{bottom:0;transform:translateY(100%)}
+.theater.on .bar{transform:none}
+.th-grid{position:absolute;inset:9vh var(--gr) 9vh var(--gl);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:clamp(20px,4vw,64px);align-items:center;max-width:1400px;margin:0 auto}
+.th-stage{position:relative;height:100%;display:grid;place-items:center;min-height:0}
+.th-screen{position:relative;max-height:100%;max-width:100%;background:#000;overflow:hidden;box-shadow:0 40px 120px -30px rgba(214,178,106,.25)}
+.th-screen.w{aspect-ratio:16/9;width:100%}.th-screen.v{aspect-ratio:9/16;height:100%}
+.th-screen img,.th-screen video,.th-screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.th-screen .play{all:unset;cursor:pointer;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(242,235,221,.92);display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
+.th-screen .play:hover{transform:translate(-50%,-50%) scale(1.08);background:var(--gold)}
+.th-screen .play::after{content:"";border-left:20px solid var(--black);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.th-screen .tc{position:absolute;left:12px;top:10px;font:600 9px var(--cap);letter-spacing:.26em;color:var(--cream);text-shadow:0 1px 4px #000;display:flex;gap:6px;align-items:center;z-index:2}
+.th-screen .tc::before{content:"";width:6px;height:6px;border-radius:50%;background:#E2381C;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.th-info{display:grid;gap:16px;align-content:center;max-height:100%;overflow:auto;padding-right:4px;opacity:0;transform:translateY(16px);transition:opacity .5s .25s,transform .6s .25s var(--ease)}
+.theater.on .th-info{opacity:1;transform:none}
+.th-info h3{font:400 clamp(44px,5.4vw,92px)/.84 var(--title);letter-spacing:-.06em;text-transform:lowercase}
+.th-info .m{font:400 clamp(30px,3vw,48px)/.9 var(--title);letter-spacing:-.05em;color:var(--gold)}
+.th-info p{color:var(--dim);font-size:16px;max-width:44ch}
+.th-actions{display:flex;flex-wrap:wrap;gap:10px}
+.th-close{all:unset;cursor:pointer;position:absolute;top:calc(4.5vh - 17px);right:var(--gr);z-index:4;font:700 11px var(--cap);letter-spacing:.26em;color:var(--cream);padding:10px 4px}
+.th-close:hover{color:var(--gold)}
+.th-nav{position:absolute;bottom:calc(9vh - 46px);left:0;right:0;z-index:4;display:flex;justify-content:center;gap:24px;align-items:center;font:600 11px var(--cap);letter-spacing:.26em;color:var(--dim)}
+.th-nav button{all:unset;cursor:pointer;color:var(--cream);padding:8px}
+.th-nav button:hover{color:var(--gold)}
+.th-close:focus-visible,.th-nav button:focus-visible{outline:2px solid var(--gold)}
+.ghost-fly{position:fixed;z-index:86;overflow:hidden;pointer-events:none;transition:all .65s var(--ease)}
+.ghost-fly img,.ghost-fly video{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.th-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:start;gap:16px;overflow:auto}.th-stage{height:auto;max-height:52vh}.th-screen.v{height:52vh}.th-info h3{font-size:44px}.theater .bar{height:6vh}.th-grid{inset:6vh var(--gr) 6vh var(--gl)}.th-close{top:calc(3vh - 17px)}.th-nav{bottom:calc(6vh - 40px)}}
+
+/* BUDGET DIAL */
+.dial-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.dial{display:grid;gap:22px}
+.dial .amt{font:400 clamp(56px,7.6vw,120px)/.82 var(--title);letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.dial .amt small{font:600 11px var(--cap);letter-spacing:.24em;text-transform:uppercase;color:var(--dim-cream);display:block;margin-bottom:14px}
+.dial input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:ew-resize}
+.dial input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--black) var(--fill,20%),var(--rule-cream) var(--fill,20%))}
+.dial input[type=range]::-moz-range-track{height:2px;background:var(--rule-cream)}
+.dial input[type=range]::-moz-range-progress{height:2px;background:var(--black)}
+.dial input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--black);border:5px solid var(--gold);margin-top:-12px}
+.dial input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--black);border:5px solid var(--gold)}
+.dial input[type=range]:focus-visible{outline:2px solid var(--gold-ink);outline-offset:4px}
+.ticks{display:flex;justify-content:space-between;font:600 9.5px var(--cap);letter-spacing:.22em;color:var(--dim-cream);margin-top:-10px}
+.dial .amt .plus{color:var(--gold-ink);display:inline-block;animation:plus 1.6s var(--ease) infinite}
+@keyframes plus{0%,100%{transform:none}50%{transform:translateY(-.06em) scale(1.08)}}
+.offers{margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--black);padding-top:6px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.offers .run{display:inline-flex;gap:52px;white-space:nowrap;width:max-content;padding-top:18px;animation:slide 50s linear infinite}
+.offers .it{font:400 clamp(26px,3vw,44px)/1 var(--title);letter-spacing:-.05em;text-transform:lowercase;color:var(--black);display:inline-flex;gap:18px;align-items:baseline}
+.offers .it small{font:600 10.5px var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink)}
+.offers .it::after{content:"";width:9px;height:9px;background:var(--gold);border-radius:50%;align-self:center;margin-left:34px}
+.dial .fine{color:var(--dim-cream);font-size:14px;max-width:46ch}
+.scope{background:var(--black);color:var(--cream);padding:clamp(24px,3vw,40px);display:grid;gap:22px;position:relative;overflow:hidden;isolation:isolate;min-height:100%}
+.scope::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(40% 40% at 90% 0%,rgba(214,178,106,.25),transparent 70%)}
+.scope h3{font:400 clamp(34px,3.6vw,56px)/.86 var(--title);letter-spacing:-.06em;text-transform:lowercase}
+.scope ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.scope li{padding:11px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.scope li span:last-child{color:var(--dim);text-align:right}
+.scope .fade{transition:opacity .25s}
+.scope .btn{background:var(--gold);border-color:var(--gold);color:var(--black);justify-self:start}
+.scope .btn:hover{background:var(--cream);border-color:var(--cream)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--black)}
+.shapes div{padding:22px 22px 0 0;display:grid;gap:8px}
+.shapes div + div{padding-left:22px;border-left:1px solid var(--rule-cream)}
+.shapes b{font:400 28px/.9 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.shapes p{color:var(--dim-cream);font-size:14.5px}
+@media (max-width:900px){.dial-wrap{grid-template-columns:1fr}.shapes{grid-template-columns:1fr}.shapes div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule-cream);margin-top:18px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 28px}
+.chips button{all:unset;cursor:pointer;font:600 10.5px var(--cap);letter-spacing:.22em;text-transform:uppercase;padding:11px 15px;border:1px solid var(--rule);color:var(--dim);transition:.25s}
+.chips button:hover{color:var(--cream);border-color:var(--cream)}
+.chips button[aria-pressed="true"]{background:var(--cream);color:var(--black);border-color:var(--cream)}
+.chips button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.fr[hidden]{display:none}
+.th-dl{display:grid;gap:0;margin:0;border-top:1px solid var(--rule)}
+.th-dl div{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.th-dl dt{font:600 9.5px var(--cap);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.th-dl dd{margin:0;color:var(--cream);opacity:.85}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.creds span{font:600 10px var(--cap);letter-spacing:.22em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--rule);color:var(--cream)}
+.formats{grid-template-rows:auto auto}
+/* FORMATS: services in their native aspect ratios */
+.formats{display:grid;grid-template-columns:2.39fr 1fr;gap:14px}
+.fmt{position:relative;overflow:hidden;background:var(--black-2);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.4vw,30px);min-height:280px;isolation:isolate;text-decoration:none}
+.fmt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.6s var(--ease),filter .8s;filter:saturate(.8) brightness(.7)}
+.fmt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(11,10,10,.92))}
+.fmt:hover img{transform:scale(1);filter:saturate(1.05) brightness(.85)}
+.fmt .ar{position:absolute;top:16px;left:18px;font:600 10px var(--cap);letter-spacing:.3em;color:var(--gold)}
+.fmt h3{font:400 clamp(36px,4.4vw,72px)/.84 var(--title);letter-spacing:-.055em;text-transform:lowercase}
+.fmt p{color:var(--cream);opacity:.78;max-width:46ch;margin-top:12px;font-size:15px}
+.fmt .for{margin-top:12px;font:600 10px var(--cap);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.fmt.b h3{font-size:clamp(30px,3.3vw,52px)}
+.fmt.a{aspect-ratio:2.39/1}.fmt.b{grid-row:span 2}.fmt.c{aspect-ratio:2.39/1}
+.fmt.solid{background:var(--teal)}
+.fmt.solid::before{display:none}
+@media (max-width:900px){.formats{grid-template-columns:1fr}.fmt.a,.fmt.c{aspect-ratio:auto;min-height:320px}.fmt.b{grid-row:auto;min-height:520px}}
+
+/* METHOD: time cards */
+.method{background:var(--teal);overflow:hidden}
+.method .head .side{color:rgba(242,235,221,.72)}
+.timecards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.tc{padding:0 24px 0 0;display:grid;gap:16px;align-content:start;position:relative}
+.tc + .tc{padding-left:24px;border-left:1px solid rgba(242,235,221,.18)}
+.tc .when{font:400 clamp(48px,5vw,84px)/.82 var(--title);letter-spacing:-.06em;color:var(--gold);text-transform:lowercase}
+.tc .when small{display:block;font:600 11px var(--cap);letter-spacing:.32em;text-transform:uppercase;color:var(--cream);margin-top:12px}
+.tc h3{font:400 clamp(26px,2.4vw,36px)/.9 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.tc p{color:rgba(242,235,221,.76);font-size:15px}
+@media (max-width:980px){.timecards{grid-template-columns:1fr 1fr;row-gap:40px}.tc:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:560px){.timecards{grid-template-columns:1fr}.tc + .tc{padding-left:0;border-left:0}}
+
+/* RATES: daylight */
+.day{background:var(--cream);color:var(--black)}
+.day .g,.day .lock .v{color:var(--gold-ink)}
+.day .lock .rule{background:var(--gold-ink)}
+.day .head .side{color:var(--dim-cream)}
+.toggle{display:inline-flex;border:1px solid var(--black);padding:3px;gap:3px}
+.toggle button{all:unset;cursor:pointer;font:700 10.5px var(--cap);letter-spacing:.22em;text-transform:uppercase;padding:11px 16px}
+.toggle button[aria-pressed="true"]{background:var(--black);color:var(--cream)}
+.toggle button:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.tier{padding:34px 28px;display:grid;gap:20px;align-content:start;border:1px solid var(--black);transition:transform .5s var(--ease)}
+.tier:hover{transform:translateY(-6px)}
+.tier .price{font:400 clamp(56px,5.6vw,88px)/.84 var(--title);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.tier .price small{font:600 11px var(--cap);letter-spacing:.22em;text-transform:uppercase;color:var(--dim-cream);margin-left:8px;vertical-align:middle}
+.tier h3{font:400 30px/.92 var(--title);letter-spacing:-.045em;text-transform:lowercase}
+.tier ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule-cream)}
+.tier li{padding-block:10px;border-bottom:1px solid var(--rule-cream);font-size:15px}
+.tier .btn{justify-self:start}
+.tier .btn.ghost{color:var(--black);border-color:var(--black)}
+.tier .btn.ghost:hover{background:var(--black);color:var(--cream)}
+.tier.main{background:var(--black);color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
+.tier.main::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(40% 40% at 80% 0%,rgba(214,178,106,.28),transparent 70%)}
+.tier.main .g{color:var(--gold)}
+.tier.main .price small{color:var(--dim)}
+.tier.main .btn{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.tier.main .btn:hover{background:var(--cream);border-color:var(--cream)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.months div{padding:14px 14px 4px 0;display:grid;gap:6px;font-size:13.5px;color:var(--dim)}
+.months div + div{padding-left:14px;border-left:1px solid var(--rule)}
+.months b{font:600 10px var(--cap);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.pnum{transition:opacity .25s}
+.addons{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--dim-cream);font-size:14px}
+@media (max-width:1000px){.tiers{grid-template-columns:1fr}}
+@media (max-width:520px){.months{grid-template-columns:1fr}.months div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* DIRECTOR */
+.director{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;background:var(--teal)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.portrait .mono{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border:1px solid var(--gold);display:grid;place-items:center;background:rgba(11,10,10,.55);backdrop-filter:blur(4px)}
+.portrait .mono b{font:400 30px/1 var(--title);letter-spacing:-.05em;padding-bottom:4px}
+.director blockquote{margin:0;font:400 clamp(32px,3.8vw,60px)/.98 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.director .body{display:grid;gap:16px;color:var(--dim);max-width:56ch;margin-top:28px}
+@media (max-width:900px){.director{grid-template-columns:1fr}.portrait{aspect-ratio:16/11}}
+
+/* FAQ */
+.faq{border-top:1px solid var(--rule);max-width:980px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:24px;font:400 clamp(24px,2.6vw,34px)/1 var(--title);letter-spacing:-.045em;text-transform:lowercase;transition:color .3s}
+.faq summary:hover{color:var(--gold)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px var(--cap);color:var(--gold);transition:transform .4s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:26px;color:var(--dim);max-width:64ch}
+
+/* CALL SHEET */
+.brief-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start}
+.brief .lead{color:var(--dim);max-width:42ch;margin-top:24px}
+.contact{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);display:grid;gap:10px}
+.copyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.copyrow code{font:500 15px var(--cap);letter-spacing:.04em;user-select:all}
+.sheet{background:var(--cream);color:var(--black);min-width:0;box-shadow:0 50px 100px -50px rgba(214,178,106,.35)}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--black)}
+.sheet-top b{font:400 26px/.9 var(--title);letter-spacing:-.045em;text-transform:lowercase}
+.sheet-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule-cream)}
+.sheet-meta div{padding:10px 22px;display:grid;gap:2px;font:500 13px var(--cap)}
+.sheet-meta div + div{border-left:1px solid var(--rule-cream)}
+.sheet-meta span{font:600 9.5px var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--dim-cream)}
+.sheet-body{padding:26px 22px 22px;display:grid;gap:22px}
+.progress{display:flex;gap:4px}
+.progress i{flex:1;height:2px;background:var(--rule-cream);position:relative;overflow:hidden}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--black);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.progress i.on::after{transform:scaleX(1)}
+.q{display:grid;gap:16px}
+.q h3{font:400 clamp(30px,3.2vw,44px)/.9 var(--title);letter-spacing:-.05em;text-transform:lowercase}
+.q h3 span{color:var(--gold-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{cursor:pointer;font:600 11px/1 var(--cap);letter-spacing:.18em;text-transform:uppercase;padding:14px 16px;border:1px solid var(--black);transition:background .2s,color .2s}
+.opts label:hover{background:var(--cream-2)}
+.opts input:checked + label{background:var(--black);color:var(--cream)}
+.opts input:focus-visible + label{outline:2px solid var(--gold-ink);outline-offset:3px}
+.field{display:grid;gap:4px}
+.field label{font:600 9.5px var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--dim-cream)}
+.field input,.field textarea{font:500 17px/1.4 var(--cap);color:var(--black);background:transparent;border:0;border-bottom:1px solid var(--rule-cream);padding:9px 0;outline:none;width:100%}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--black)}
+.field textarea{resize:vertical;min-height:84px}
+.form-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sheet .btn{background:var(--black);color:var(--cream);border-color:var(--black)}
+.sheet .btn:hover{background:var(--gold-ink);border-color:var(--gold-ink)}
+.sheet .btn.ghost{background:transparent;color:var(--black)}
+.sheet .btn.ghost:hover{background:var(--black);color:var(--cream)}
+.err{color:#8A2A14;font-size:13px;min-height:1.2em;font-weight:600}
+.summary{margin:0;display:grid}
+.summary div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding-block:9px;border-bottom:1px solid var(--rule-cream);font-size:15px}
+.summary dt{font:600 9.5px var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--dim-cream);padding-top:4px}
+.summary dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media (max-width:900px){.brief-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.sheet-meta{grid-template-columns:1fr}.sheet-meta div + div{border-left:0;border-top:1px solid var(--rule-cream)}.summary div{grid-template-columns:1fr;gap:2px}}
+
+/* END CARD */
+.endcard{padding-block:clamp(110px,14vw,220px) 44px;text-align:center;border-top:1px solid var(--rule);overflow:hidden}
+.endcard .big{font:400 clamp(84px,19vw,300px)/.8 var(--title);letter-spacing:-.065em;margin-block:20px 28px}
+.ready{display:grid;justify-content:center;margin-top:clamp(70px,9vw,120px);font:400 clamp(48px,9vw,140px)/.84 var(--title);letter-spacing:-.055em}
+.ready span{color:transparent;-webkit-text-stroke:1px var(--cream);opacity:.5}
+.ready span.fill{color:var(--gold);-webkit-text-stroke:0;opacity:1}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-top:clamp(70px,9vw,120px);padding-top:20px;border-top:1px solid var(--rule);color:var(--dim)}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--cream)}
+
+/* viewfinder cursor on media */
+.vf{position:fixed;left:0;top:0;width:86px;height:58px;pointer-events:none;z-index:75;opacity:0;transition:opacity .25s,width .35s var(--ease),height .35s var(--ease)}
+.vf.on{opacity:1}
+.vf i{position:absolute;width:14px;height:14px;border:1.5px solid var(--cream)}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.vf b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 9px var(--cap);letter-spacing:.28em;color:var(--cream);display:flex;align-items:center;gap:6px}
+.vf b::before{content:"";width:6px;height:6px;border-radius:50%;background:#E2381C}
+@media (hover:none){.vf{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .grain,.leak,.vf{display:none}
+}
 </style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
-<nav>
-  <a href="index.html" class="nav-logo">FILTAY<span>RICH</span></a>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#method">The Method</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Start a Project</a>
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div class="leak" id="leak" aria-hidden="true"></div>
+<div class="vf" id="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><b>REC</b></div>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Filtayrich Productions, home"><span class="v">PRODUCTIONS</span><span class="w">filtayrich.</span></a>
+    <span class="counter" aria-hidden="true">REEL 1 · <span id="feet">0000</span> FT + <span id="frames">00</span></span>
+    <div class="links">
+      <a href="#reel">Work</a><a href="#feed">Ads</a><a href="#pricing">Pricing</a><a class="book" href="#call">Book a call</a>
+    </div>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-bg" style="background-image:url('images/FEVERTREE.png');background-size:cover;background-position:center top;"></div>  
-  <p class="hero-eyebrow">Filtayrich Productions — New York City</p>
-  <h1 class="hero-title">Stories<br>That <em>Grow</em><br>Business</h1>
-  <p class="hero-sub">Brand campaigns, acquisition video, and content strategy built to convert.</p>
-  <div class="hero-actions">
-    <a href="#contact" class="btn-primary">Start a Project</a>
-    <a href="#work" class="btn-ghost">See Our Work</a>
+<header class="hero" id="top">
+  <div class="tri" id="tri" aria-hidden="true">
+    <div class="panel"><span class="slate">Cam A</span></div>
+    <div class="panel"><span class="slate">Cam B</span></div>
+    <div class="panel"><span class="slate">Cam C</span></div>
   </div>
-  <div class="hero-scroll">Scroll</div>
-</section>
+  <div class="tease"><p class="cap" id="tease">Filtayrich Productions · New York · Est. 2013</p></div>
+  <div class="wrap">
+    <div class="lock settle">
+      <span class="v">films</span><span class="rule"></span>
+      <h1 class="title">that <span class="g">sell.</span></h1>
+    </div>
+    <div class="hero-foot settle d3">
+      <p><b style="font-weight:600">Strategy, cinema and the numbers, under one roof.</b> We find the story, shoot it like it matters, and cut it to perform, for Tonal, Roc Nation, Foot Locker and the Knicks. <span>Est. 2013 · New York.</span></p>
+      <div class="ctas"><a class="btn" href="#reel">See the work <span class="arr">→</span></a><a class="btn ghost" href="#call">Start a project</a></div>
+    </div>
+  </div>
+</header>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="marquee-item">Brand Campaigns</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Acquisition Video</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">The Rich Content Method</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Director · DP · Editor</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Social-First Execution</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">NYC Based · Global Reach</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Brand Campaigns</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Acquisition Video</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">The Rich Content Method</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Director · DP · Editor</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">Social-First Execution</span><span class="marquee-dot">·</span>
-    <span class="marquee-item">NYC Based · Global Reach</span><span class="marquee-dot">·</span>
+<div class="wrap">
+  <div class="proof" aria-label="Results">
+    <div><b data-n="1" data-suf="M+">1M<i>+</i></b><span class="cap">Organic views</span><small>Tonal Fitness, 10K+ likes and 600+ comments a post</small></div>
+    <div><b data-n="10" data-suf="x">10<i>x</i></b><span class="cap">Audience growth</span><small>Aaptiv, 10K to 100K subscribers in four months</small></div>
+    <div><b data-n="1" data-pre="$" data-suf="M+">$1M<i>+</i></b><span class="cap">Ad spend earned</span><small>Truebill ad with a CTR so strong the budget scaled past $1M</small></div>
+    <div><b data-n="50" data-suf="+">50<i>+</i></b><span class="cap">Brands served</span><small>13+ years of production in New York, since 2013</small></div>
   </div>
 </div>
+<div class="marq" aria-label="Clients"><div class="run">
+  <span>tonal</span><span>roc nation</span><span>foot locker</span><span>knicks × extra butter</span><span>truebill</span><span>aaptiv</span><span>lose it!</span><span>fever-tree</span><span>brompton</span><span>poppy seed health</span><span>sony legacy</span><span>chef roblé &amp; co</span><span>bbc</span>
+  <span aria-hidden="true">tonal</span><span aria-hidden="true">roc nation</span><span aria-hidden="true">foot locker</span><span aria-hidden="true">knicks × extra butter</span><span aria-hidden="true">truebill</span><span aria-hidden="true">aaptiv</span><span aria-hidden="true">lose it!</span><span aria-hidden="true">fever-tree</span><span aria-hidden="true">brompton</span><span aria-hidden="true">poppy seed health</span><span aria-hidden="true">sony legacy</span><span aria-hidden="true">chef roblé &amp; co</span><span aria-hidden="true">bbc</span>
+</div></div>
 
-<!-- STATS -->
-<section class="stats-section reveal">
-  <div class="stat-block">
-    <div class="stat-num">1M+</div>
-    <div class="stat-label">Video Views<br>Tonal Campaign</div>
+<main>
+<section id="reel" data-leak>
+  <div class="wrap">
+    <div class="head">
+      <div class="lock"><span class="v">selected</span><span class="rule"></span><h2 class="title">the <span class="g">work.</span></h2></div>
+      <p class="side">13+ years of brand campaigns, performance creative, founder stories and live work. Drag through it, filter it, and tap any frame to open the story.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter the work"><button type="button" aria-pressed="true" data-f="feat">Featured</button><button type="button" aria-pressed="false" data-f="campaign">Campaigns</button><button type="button" aria-pressed="false" data-f="performance">Performance</button><button type="button" aria-pressed="false" data-f="founder">Founder stories</button><button type="button" aria-pressed="false" data-f="live">Live &amp; doc</button><button type="button" aria-pressed="false" data-f="music">Music</button><button type="button" aria-pressed="false" data-f="all">Full reel (22)</button></div>
   </div>
-  <div class="stat-block">
-    <div class="stat-num">10x</div>
-    <div class="stat-label">Audience Growth<br>10K–100K in 4 Months</div>
+  <div class="reel">
+    <div class="rtrack" id="rtrack" tabindex="0" aria-label="Work reel, scroll sideways">
+      <button type="button" class="fr v" data-i="0" data-cat="performance" data-feat="1" aria-label="Open tonal"><img src="media/v-tonal-run.jpg" alt="" loading="lazy"><div class="met"><b>1M+ views</b><small>10K+ likes a video</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>tonal</span><span>Brand social</span></span></button>
+      <button type="button" class="fr w" data-i="3" data-cat="campaign" data-feat="1" aria-label="Open knicks × extra butter"><video src="media/knicks.mp4" poster="media/knicks-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="met"><b>75th.</b><small>MSG installation</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>knicks × extra butter</span><span>Apparel collab</span></span></button>
+      <button type="button" class="fr w" data-i="5" data-cat="performance" data-feat="1" aria-label="Open truebill"><video src="media/truebill.mp4" poster="media/truebill-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="met"><b>$1M+</b><small>ad spend scaled</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>truebill</span><span>Acquisition</span></span></button>
+      <button type="button" class="fr w" data-i="1" data-cat="music" data-feat="1" aria-label="Open roc nation"><img src="media/w-rocnation.jpg" alt="" loading="lazy"><div class="met"><b>debut.</b><small>2 videos · 2 days</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>roc nation</span><span>Music video</span></span></button>
+      <button type="button" class="fr w" data-i="7" data-cat="campaign" data-feat="1" aria-label="Open chef roblé &amp; co"><video src="media/roble.mp4" poster="media/roble-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="met"><b>7+ brands</b><small>one retainer</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>chef roblé &amp; co</span><span>Retainer</span></span></button>
+      <button type="button" class="fr w" data-i="9" data-cat="performance" data-feat="1" aria-label="Open aaptiv"><img src="media/w-aaptiv.jpg" alt="" loading="lazy"><div class="met"><b>10k → 100k</b><small>subscribers · 4 months</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>aaptiv</span><span>Growth</span></span></button>
+      <button type="button" class="fr v" data-i="6" data-cat="founder" data-feat="1" aria-label="Open tara reid"><img src="media/v-tara.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>tara reid</span><span>Founder story</span></span></button>
+      <button type="button" class="fr w" data-i="11" data-cat="performance" data-feat="1" aria-label="Open lose it!"><img src="media/w-loseit.jpg" alt="" loading="lazy"><div class="met"><b>20+ ads</b><small>in 2 shoot days</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>lose it!</span><span>Paid social</span></span></button>
+      <button type="button" class="fr w" data-i="13" data-cat="campaign" data-feat="1" aria-label="Open ccnyc × foot locker"><img src="media/w-footlocker.jpg" alt="" loading="lazy"><div class="met"><b>nyc.</b><small>designer films + doc</small></div><span class="go">OPEN ⤢</span><span class="lbl"><span>ccnyc × foot locker</span><span>Brand films</span></span></button>
+      <button type="button" class="fr v" data-i="2" data-cat="music" data-feat="1" aria-label="Open soul in the horn"><img src="media/v-soul.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>soul in the horn</span><span>Culture</span></span></button>
+      <button type="button" class="fr v" data-i="14" data-cat="live" data-feat="1" aria-label="Open elevate"><img src="media/v-elevate.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>elevate</span><span>Event film</span></span></button>
+      <button type="button" class="fr v" data-i="4" data-cat="performance" data-feat="1" aria-label="Open brompton"><img src="media/v-brompton.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>brompton</span><span>Social ad</span></span></button>
+      <button type="button" class="fr v" data-i="17" data-cat="live" data-feat="1" aria-label="Open black girls can"><img src="media/v-bgc.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>black girls can</span><span>Social</span></span></button>
+      <button type="button" class="fr v" data-i="15" data-cat="live" data-feat="1" aria-label="Open stories for my brothers"><img src="media/v-brothers.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>stories for my brothers</span><span>Documentary</span></span></button>
+      <button type="button" class="fr v" data-i="12" data-cat="founder" data-feat="1" aria-label="Open lvtd"><img src="media/v-lvtd.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>lvtd</span><span>Multi-cam</span></span></button>
+      <button type="button" class="fr v" data-i="8" data-cat="performance" data-feat="0" hidden aria-label="Open goodform studios"><img src="media/v-goodform.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>goodform studios</span><span>Social</span></span></button>
+      <button type="button" class="fr v" data-i="10" data-cat="live" data-feat="0" hidden aria-label="Open tonal × today"><img src="media/v-today.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>tonal × today</span><span>Live TV</span></span></button>
+      <button type="button" class="fr v" data-i="16" data-cat="live" data-feat="0" hidden aria-label="Open tonal × iheartradio"><img src="media/v-iheart.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>tonal × iheartradio</span><span>Live</span></span></button>
+      <button type="button" class="fr v" data-i="18" data-cat="live" data-feat="0" hidden aria-label="Open tonal live"><img src="media/v-tonal-live.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>tonal live</span><span>Community</span></span></button>
+      <button type="button" class="fr w" data-i="19" data-cat="founder" data-feat="0" hidden aria-label="Open melani moi"><img src="media/w-melani.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>melani moi</span><span>Education</span></span></button>
+      <button type="button" class="fr v" data-i="20" data-cat="founder" data-feat="0" hidden aria-label="Open colorstrology"><img src="media/v-colorstrology.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>colorstrology</span><span>Book launch</span></span></button>
+      <button type="button" class="fr w" data-i="21" data-cat="live" data-feat="0" hidden aria-label="Open art yuppies"><img src="media/w-artyuppies.jpg" alt="" loading="lazy"><span class="go">OPEN ⤢</span><span class="lbl"><span>art yuppies</span><span>Studio Museum</span></span></button>
+    </div>
   </div>
-  <div class="stat-block">
-    <div class="stat-num">$1M+</div>
-    <div class="stat-label">Scaling Investment<br>Truebill Ad</div>
-  </div>
-  <div class="stat-block">
-    <div class="stat-num">13+</div>
-    <div class="stat-label">Years of Production<br>Experience</div>
+  <div class="wrap"><div class="reel-hint"><span class="cap">Drag to scrub · tap to open</span><span id="reelPos" class="cap">01 / 16</span></div></div>
+</section>
+
+<section id="feed" style="padding-top:0" data-leak>
+  <div class="wrap">
+    <div class="head">
+      <div class="lock"><span class="v">we stop</span><span class="rule"></span><h2 class="title">the <span class="g">scroll.</span></h2></div>
+      <p class="side">Cinema in the feed. Real work for Tonal, Goodform, Tara Reid and more, playing the way your customers see it. Tap the heart, or swipe through.</p>
+    </div>
+    <div class="feed-grid">
+      <div class="notes">
+        <div class="note"><span class="t">0:00 – 0:03</span><b>the hook.</b><p>The first three seconds are written, shot and tested before anything else.</p></div>
+        <div class="note"><span class="t">9:16 · 4:5 · 1:1</span><b>every crop.</b><p>Framed on set for every placement, so nothing important gets cut off.</p></div>
+      </div>
+      <div>
+        <div class="phone" id="phone">
+          <div class="scr">
+            <div class="ftrack" id="ftrack"></div>
+            <div class="ui">
+              <div><div class="bars" id="fbars"></div><div class="who"><span class="av" id="fav">t</span><span><span id="fwho">tonal</span> <em>· Sponsored</em></span></div></div>
+              <a class="cta-bar" id="fctaLink" href="#" target="_blank" rel="noopener"><span id="fcta">Book now</span><span>↗</span></a>
+            </div>
+            <div class="side-ic">
+              <svg class="heart" id="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.5 3 5 6.4 5c2 0 3.6 1.2 5.6 3.3C14 6.2 15.6 5 17.6 5 21 5 22.8 8.5 21.3 11.4 19 15.6 12 20 12 20z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="feed-ctrl"><button class="mini" type="button" id="fprev">↑ Prev</button><button class="mini" type="button" id="flike">♥ Like</button><button class="mini" type="button" id="fnext">Next ↓</button></div>
+      </div>
+      <div class="notes">
+        <div class="note r"><span class="t">Hook tests</span><b>a/b by design.</b><p>Two or three openings per ad, so your spend goes to the one that wins.</p></div>
+        <div class="note r"><span class="t">Funnel-first</span><b>a job per cut.</b><p>Awareness, retargeting and close each get their own edit, all from one shoot.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
+<section id="make" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="lock"><span class="v">what we</span><span class="rule"></span><h2 class="title">make <span class="g">for brands.</span></h2></div>
+      <p class="side">Three things, done properly. Each shown in the frame it lives in. Music videos are still where our heart is, and you'll find them in the work.</p>
+    </div>
+    <div class="formats">
+      <a class="fmt a" href="#call" data-media><video src="media/roble.mp4" poster="media/roble-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="ar">2.39:1 · Campaigns</span><h3>campaign <span class="g">production.</span></h3><p>Concept, creative direction and cinematic production for launches, brand films and commercials.</p><span class="for">Knicks × Extra Butter · Foot Locker · Fever-Tree</span></a>
+      <a class="fmt b" href="#call" data-media><img src="media/v-brompton.jpg" alt=""><span class="ar">9:16 · Performance</span><h3>performance <span class="g">creative.</span></h3><p>Platform-native ads with multiple hooks and variations, built to test, learn and scale on Meta and beyond.</p><span class="for">Truebill · Tonal · Aaptiv · Lose It!</span></a>
+      <a class="fmt c" href="#call" data-media><img src="media/w-set2.jpg" alt=""><span class="ar">16:9 · People</span><h3>founder &amp; brand <span class="g">stories.</span></h3><p>Interviews, speaker content, podcasts and live events that make expertise easy to trust.</p><span class="for">Tara Reid · Melani Moi · Elevate</span></a>
+    </div>
+  </div>
+</section>
 
-<!-- SERVICES -->
-<section class="services-section" id="services">
-  <div class="section-header reveal">
+<section id="method" class="method" data-leak>
+  <div class="wrap">
+    <div class="head">
+      <div class="lock"><span class="v">the rich</span><span class="rule"></span><h2 class="title">content <span class="g">method.</span></h2></div>
+      <p class="side">Not just a production workflow. A repeatable way to turn a business goal into creative you can test, learn from and scale.</p>
+    </div>
+    <div class="timecards">
+      <div class="tc"><p class="when">think.<small>Strategy</small></p><h3>find the truth.</h3><p>Audience, offer, positioning and creative direction. What people need to feel before they trust you, and what success looks like.</p></div>
+      <div class="tc"><p class="when">plan.<small>Pre-production</small></p><h3>design the hook.</h3><p>Concepts, scripts, hooks, casting and shot lists, with every placement and crop planned before a camera rolls.</p></div>
+      <div class="tc"><p class="when">shoot.<small>Production</small></p><h3>make it cinema.</h3><p>Cinematic execution with a crew sized to the job, from one shooter to a full New York team.</p></div>
+      <div class="tc"><p class="when">learn.<small>Post &amp; performance</small></p><h3>read. recut. scale.</h3><p>Platform-specific edits and creative variants, then a performance review that makes the next round sharper.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="director">
+  <div class="wrap director">
+    <div class="portrait" data-media><img src="media/w-set.jpg" alt="Filtayrich on set: a blue-lit studio with a jib, lights and a performer on a mat" style="object-position:40% 50%"><div class="mono"><b>F<span class="g">r</span></b></div></div>
     <div>
-      <p class="section-label">What We Do</p>
-      <h2 class="section-title">Full-Service<br>Creative Production</h2>
-    </div>
-    <a href="#contact" class="btn-ghost">Work With Us →</a>
-  </div>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <div class="service-num">01</div>
-      <h3 class="service-title">Brand Campaigns</h3>
-      <p class="service-desc">High production visual narratives that position your brand and drive emotional connection. From concept through post we do it all.</p>
-      <span class="service-tag">Film · Photography · Strategy</span>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">02</div>
-      <h3 class="service-title">Acquisition Video</h3>
-      <p class="service-desc">Performance driven content engineered to convert. </p>
-      <span class="service-tag">Paid Social · Direct Response</span>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">03</div>
-      <h3 class="service-title">Creator & Influencer Content</h3>
-      <p class="service-desc">Authentic, community first content for creators and brands looking to build loyal audiences at scale.</p>
-      <span class="service-tag">Social · UGC · Partnerships</span>
+      <p class="cap g">The studio · Shauntay Pitts, founder</p>
+      <blockquote style="margin-top:20px">one point of contact, from the first idea to the final <span class="g">cut.</span></blockquote>
+      <div class="body">
+        <p>Filtayrich is an independent New York production studio founded in 2013 by producer, director and editor Shauntay Pitts. Shauntay has led creative for 50+ brands: as Creative Lead at Aaptiv through two rebrands, producer on a Roc Nation artist debut, and director, DP and editor for Tonal, the Knicks and Foot Locker.</p>
+        <p>It started at fifteen, watching music videos and seeing more in the song than what made it to screen. That instinct for story now drives every brief, backed by the strategy and the numbers.</p>
+        <p>Small by design, built to scale. Each crew comes from New York's best freelance specialists and is sized to the job, from a single edit to a multi-day campaign.</p>
+        <div class="creds"><span>Strategy</span><span>Direction</span><span>Cinematography</span><span>Editing</span><span>Performance creative</span></div>
+      </div>
     </div>
   </div>
 </section>
-  
-  <!-- WORK -->
-<section class="work-section" id="work">
-  <div class="section-header reveal">
+
+<section id="pricing" class="day">
+  <div class="wrap">
+    <div class="head">
+      <div class="lock"><span class="v">let's talk</span><span class="rule"></span><h2 class="title">your <span class="g">budget.</span></h2></div>
+      <p class="side">Start with a day, a social launch or a full campaign. Slide to see what each budget makes possible, with the same eye and the same standard at every level.</p>
+    </div>
+    <div class="dial-wrap">
+      <div class="dial">
+        <p class="amt"><small id="dLab">Investing around</small><span id="dAmt">$2.5K</span></p>
+        <input type="range" id="dial" min="0" max="3" step="1" value="1" aria-label="Budget range" aria-valuetext="$2,500">
+        <div class="ticks" aria-hidden="true"><span>$850</span><span>$2.5K</span><span>$5K</span><span>$10K+</span></div>
+        <p class="fine">Starting points, not fixed quotes. Every project is built to the brief.</p>
+      </div>
+      <div class="scope" aria-live="polite">
+        <p class="cap g fade" id="dWhen">About 2 weeks</p>
+        <h3 class="fade" id="dName">the social launch.</h3>
+        <p class="fade" id="dFit" style="color:var(--dim);max-width:44ch"></p>
+        <ul class="fade" id="dList"></ul>
+        <a class="btn" href="#call" id="dGo">Let's plan this <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="offers" aria-label="Ways to work with us"><div class="run"><span class="it"><small>A project</small>one strong drop.</span><span class="it"><small>A campaign</small>shoot, launch, learn.</span><span class="it"><small>A partnership</small>your creative team.</span><span class="it" aria-hidden="true"><small>A project</small>one strong drop.</span><span class="it" aria-hidden="true"><small>A campaign</small>shoot, launch, learn.</span><span class="it" aria-hidden="true"><small>A partnership</small>your creative team.</span><span class="it" aria-hidden="true"><small>A project</small>one strong drop.</span><span class="it" aria-hidden="true"><small>A campaign</small>shoot, launch, learn.</span><span class="it" aria-hidden="true"><small>A partnership</small>your creative team.</span><span class="it" aria-hidden="true"><small>A project</small>one strong drop.</span><span class="it" aria-hidden="true"><small>A campaign</small>shoot, launch, learn.</span><span class="it" aria-hidden="true"><small>A partnership</small>your creative team.</span></div></div>
+</section>
+
+<section id="grade">
+  <div class="wrap">
+    <div class="head">
+      <div class="lock"><span class="v">drag for</span><span class="rule"></span><h2 class="title">the <span class="g">look.</span></h2></div>
+      <p class="side">A quick demonstration of our house look: flat on the left, finished on the right. Teal shadows, warm highlights, true blacks. It's the difference people feel before they can name it.</p>
+    </div>
+    <div class="grade" id="gradeBox">
+      <img class="log" src="media/w-fevertree.jpg" alt="">
+      <img class="graded" src="media/w-fevertree.jpg" alt="Fever-Tree ginger beer cocktail frame, shown flat on one side and color graded on the other">
+      <span class="tint"></span>
+      <span class="handle"></span>
+      <span class="lab l">FLAT</span><span class="lab r">THE FILTAYRICH LOOK</span>
+      <input type="range" min="0" max="100" value="50" id="gradeRange" aria-label="Compare flat and graded footage">
+    </div>
+    <div class="grade-cap"><span class="cap">Demonstration · Fever-Tree × Chef Roblé &amp; Co frame</span><span>Drag, or use the arrow keys</span></div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div class="lock"><span class="v">before</span><span class="rule"></span><h2 class="title">you <span class="g">ask.</span></h2></div></div>
+    <div class="faq">
+      <details><summary>do you run the ads too?</summary><p>We script, shoot and cut the creative, then set up your campaigns in Meta Ads Manager or hand off to your media buyer. We can also run paid strategy with you on ongoing partnerships.</p></details>
+      <details><summary>do i need a big budget?</summary><p>Not to start. You can book a director for $850 a day, or launch with a hero film and six social edits for $2.5K, and crews scale up from there. Tell us what you have to work with and we’ll show you the strongest way to spend it.</p></details>
+      <details><summary>how fast can we shoot?</summary><p>Focused projects can deliver in two to three weeks. Campaigns usually go from concept to launch in four to six.</p></details>
+      <details><summary>what happens on the creative audit?</summary><p>Thirty minutes. We listen, give two or three honest notes on your current content, and map out what working together could look like. You get a one-page proposal within 24 hours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="call" style="padding-top:0" class="brief" data-leak>
+  <div class="wrap brief-grid">
     <div>
-      <p class="section-label">Selected Work</p>
-      <h2 class="section-title">Case Studies</h2>
+      <div class="lock"><span class="v">fill out</span><span class="rule"></span><h2 class="title">the call <span class="g">sheet.</span></h2></div>
+      <p class="lead">Five quick questions. At the end, your call sheet opens in your email app ready to send, and we reply within one business day to book your free 30-minute Creative Audit.</p>
+      <div class="contact">
+        <span class="cap g">Or write directly</span>
+        <div class="copyrow"><code id="email">hello@filtayrich.com</code><button class="mini" type="button" id="copyEmail">Copy</button></div>
+        <div class="copyrow"><a class="cap" href="https://www.instagram.com/filtayrich" target="_blank" rel="noopener">Instagram ↗</a><a class="cap" href="https://youtube.com/@filtayrichproductions" target="_blank" rel="noopener">YouTube ↗</a></div>
+      </div>
     </div>
-  </div>
-  <div class="work-grid">
-
-  <a href="work/tonal.html" class="work-item large reveal">
-    <div class="work-bg" style="background-image:url('images/tonal-shoot.JPG');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Fitness · Brand Campaign</p>
-      <h3 class="work-title">Tonal</h3>
-      <p class="work-meta">1M+ views · 10K+ likes · 600+ comments</p>
-    </div>
-  </a>
-
-  <a href="work/truebill.html" class="work-item reveal">
-    <div class="work-bg" style="background-image:url('images/Truebill Animation.gif');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Fintech · Acquisition</p>
-      <h3 class="work-title">Truebill</h3>
-      <p class="work-meta">$1M+ scaling investment unlocked</p>
-    </div>
-  </a>
-
-  <a href="work/knicks.html" class="work-item reveal">
-    <div class="work-bg" style="background-image:url('images/NYK%20.gif');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Sports · Collab Campaign</p>
-      <h3 class="work-title">NY Knicks × Extra Butter</h3>
-      <p class="work-meta">75th Anniversary · MSG Installation</p>
-    </div>
-  </a>
-
-  <a href="work/aaptiv.html" class="work-item reveal">
-    <div class="work-bg" style="background-image:url('images/AAPTIV.jpeg');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Fitness Tech · Growth</p>
-      <h3 class="work-title">Aaptiv</h3>
-      <p class="work-meta">10K → 100K subscribers in 4 months</p>
-    </div>
-  </a>
-
-  <a href="work/rocnation.html" class="work-item large reveal">
-    <div class="work-bg" style="background-image:url('images/ROCNATION.png');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Music · Entertainment</p>
-      <h3 class="work-title">Roc Nation</h3>
-      <p class="work-meta">Debut music video production · 2-day shoot</p>
-    </div>
-  </a>
-
-  <a href="work/poppyseed.html" class="work-item reveal">
-    <div class="work-bg" style="background-image:url('images/POPPYSEEDHEALTH.png');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Health Tech · Campaign</p>
-      <h3 class="work-title">Poppy Seed Health</h3>
-      <p class="work-meta">Full campaign from concept in 4–6 weeks</p>
-    </div>
-  </a>
-
-  <a href="work/footlocker.html" class="work-item reveal">
-    <div class="work-bg" style="background-image:url('images/FOOTLOCKER.png');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Retail · Community</p>
-      <h3 class="work-title">CCNYC × Foot Locker</h3>
-      <p class="work-meta">Fashion designer showcase</p>
-    </div>
-  </a>
-
-  <a href="work/chefrob.html" class="work-item large reveal">
-    <div class="work-bg" style="background-image:url('images/ROBLE.gif');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Food & Lifestyle · Retainer</p>
-      <h3 class="work-title">Chef Roblé & Co.</h3>
-      <p class="work-meta">Weber · Bacardi · Jameson · Target · More</p>
-    </div>
-  </a>
-
-  <a href="work/loseit.html" class="work-item reveal">
-    <div class="work-bg" style="background-image:url('images/LOSE%20IT.png');background-size:cover;background-position:center;"></div>
-    <div class="work-accent"></div>
-    <div class="work-arrow">→</div>
-    <div class="work-item-inner">
-      <p class="work-label">Health and Fitness · Acquisition</p>
-      <h3 class="work-title">Lose It!</h3>
-      <p class="work-meta">20+ skits · 4 weeks concept to delivery</p>
-    </div>
-  </a>
-
-</div>
-</section>
-
-
-<!-- METHOD -->
-<section class="method-section" id="method">
-  <div class="method-grid">
-    <div>
-      <p class="section-label reveal">Our Approach</p>
-      <h2 class="section-title reveal" style="margin-bottom:64px;">The Rich<br>Content Method</h2>
-      <div class="method-steps">
-        <div class="method-step reveal">
-          <span class="step-num">1</span>
-          <div class="step-content"><h4>Bold Storytelling</h4><p>We find the story inside your brand that audiences can't ignore and build every asset around it.</p></div>
+    <form class="sheet" id="briefForm" novalidate>
+      <div class="sheet-top"><b>call sheet.</b><span class="cap" style="color:var(--dim-cream)">Day 01</span></div>
+      <div class="sheet-meta"><div><span>Production</span>Filtayrich</div><div><span>Location</span>New York</div><div><span>Scene</span><b id="sceneNo">1 / 5</b></div></div>
+      <div class="sheet-body">
+        <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="q" data-step="0">
+          <h3>what are we <span>making?</span></h3>
+          <div class="opts">
+            <input type="radio" name="lane" id="l1" value="Campaign film"><label for="l1">Campaign film</label>
+            <input type="radio" name="lane" id="l2" value="Meta ads"><label for="l2">Meta ads</label>
+            <input type="radio" name="lane" id="l3" value="Music film"><label for="l3">Music film</label>
+            <input type="radio" name="lane" id="l4" value="Speaker reel"><label for="l4">Speaker reel</label>
+            <input type="radio" name="lane" id="l5" value="Not sure yet"><label for="l5">Not sure yet</label>
+          </div>
         </div>
-        <div class="method-step reveal">
-          <span class="step-num">2</span>
-          <div class="step-content"><h4>Data-Driven Strategy</h4><p>Creative decisions backed by performance data. We build what we know converts, then test to sharpen it.</p></div>
+        <div class="q" data-step="1" hidden>
+          <h3>who's the <span>talent?</span></h3>
+          <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="Jordan Reyes"></div>
+          <div class="field"><label for="fBrand">Brand, artist or speaker</label><input id="fBrand" name="brand" placeholder="Studio Bloom"></div>
+          <div class="field"><label for="fLink">Website or Instagram</label><input id="fLink" name="link" placeholder="@studiobloom"></div>
         </div>
-        <div class="method-step reveal">
-          <span class="step-num">3</span>
-          <div class="step-content"><h4>Social-First Execution</h4><p>Every piece of content is built for the platform where your audience lives optimized to stop the scroll.</p></div>
+        <div class="q" data-step="2" hidden>
+          <h3>what's not <span>working?</span></h3>
+          <div class="field"><label for="fChallenge">Your content right now, in a sentence or two</label><textarea id="fChallenge" name="challenge" placeholder="Our ads get views but not sales."></textarea></div>
         </div>
-        <div class="method-step reveal">
-          <span class="step-num">4</span>
-          <div class="step-content"><h4>Measurable Results</h4><p>We don't just deliver content we track leads, conversions, and growth, then iterate with you.</p></div>
+        <div class="q" data-step="3" hidden>
+          <h3>what's the <span>budget?</span></h3>
+          <div class="opts">
+            <input type="radio" name="budget" id="b1" value="$850 day rate"><label for="b1">$850 day rate</label><input type="radio" name="budget" id="b2" value="$2.5K social launch"><label for="b2">$2.5K social launch</label><input type="radio" name="budget" id="b3" value="$5K – $10K"><label for="b3">$5K – $10K</label><input type="radio" name="budget" id="b4" value="$10K+"><label for="b4">$10K+</label><input type="radio" name="budget" id="b5" value="Not sure yet"><label for="b5">Not sure yet</label>
+          </div>
+        </div>
+        <div class="q" data-step="4" hidden>
+          <h3>when's <span>call time?</span></h3>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@brand.com"></div>
+          <div class="field"><label for="fWhen">Ideal timing</label><input id="fWhen" name="when" placeholder="Launching in March"></div>
+        </div>
+        <div class="q" data-step="5" hidden>
+          <h3>that's a <span>wrap.</span></h3>
+          <dl class="summary" id="summary"></dl>
+          <p style="color:var(--dim-cream);font-size:14px">Send it to hello@filtayrich.com and we’ll reply within one business day. If your email app doesn’t open, copy it instead.</p>
+          <p id="sentMsg" class="cap" style="color:var(--gold-ink)" hidden>Sent. Check your inbox for our reply within one business day.</p>
+          <div class="copyrow"><a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener" hidden>Pick a time for your audit <span class="arr">→</span></a><a class="btn" id="sendBrief" href="mailto:hello@filtayrich.com">Send call sheet <span class="arr">→</span></a><button type="button" class="btn ghost" id="copyBrief">Copy instead</button><button type="button" class="btn ghost" id="restart">Start over</button></div>
+        </div>
+        <p class="err" id="err" role="status" aria-live="polite"></p>
+        <div class="form-nav" id="formNav">
+          <button type="button" class="btn ghost" id="back" hidden>← Back</button>
+          <button type="submit" class="btn" id="next">Next scene <span class="arr">→</span></button>
         </div>
       </div>
-    </div>
-    <div class="method-right reveal">
-      <div class="method-stat-block">
-        <div class="stat-big">13+</div>
-        <div class="stat-lbl">Years of Production Experience</div>
-      </div>
-      <div class="stat-row">
-        <div class="stat-mini"><div class="stat-mini-num">50+</div><div class="stat-mini-label">Brands Served</div></div>
-        <div class="stat-mini"><div class="stat-mini-num">100%</div><div class="stat-mini-label">Custom Teams</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="contact-left reveal">
-    <h2>Let's <em>Build</em><br>Together</h2>
-    <p>We work with brands, startups, and creators who are serious about growth. Tell us what you're working on — we'll show you what's possible.</p>
-    <div class="contact-email-block">
-      <p class="contact-email-label">Direct Line</p>
-      <a href="mailto:hello@filtayrich.com" class="contact-email">hello@filtayrich.com</a>
-    </div>
-  </div>
-  <div class="reveal">
-    <form class="contact-form" onsubmit="handleSubmit(event)">
-      <div class="form-row">
-        <div class="form-group"><label>Your Name</label><input type="text" placeholder="First Last" required></div>
-        <div class="form-group"><label>Company</label><input type="text" placeholder="Brand or Company"></div>
-      </div>
-      <div class="form-group"><label>Email</label><input type="email" placeholder="you@company.com" required></div>
-      <div class="form-group">
-        <label>What Do You Need?</label>
-        <select>
-          <option value="">Select a service...</option>
-          <option>Brand Campaign</option>
-          <option>Acquisition / Performance Video</option>
-          <option>Creator / Influencer Content</option>
-          <option>Social Content Strategy</option>
-          <option>Something Else</option>
-        </select>
-      </div>
-      <div class="form-group"><label>Tell Us More</label><textarea placeholder="What are you building? What's the goal? What's the timeline?"></textarea></div>
-      <button type="submit" class="form-submit">Send It →</button>
     </form>
   </div>
 </section>
+</main>
 
-<footer>
-  <a href="index.html" class="footer-logo">FILTAY<span>RICH</span></a>
-  <ul class="footer-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#method">The Method</a></li>
-    <li><a href="mailto:hello@filtayrich.com">Contact</a></li>
-  </ul>
-  <p class="footer-copy">© 2026 Filtayrich Productions</p>
+<footer class="endcard">
+  <div class="wrap">
+    <span class="cap">Now booking</span>
+    <p class="big">filtay<span class="g">rich.</span></p>
+    <span class="cap g">Follow @filtayrich</span>
+    <div class="ready" aria-hidden="true"><span>ready?</span><span>ready?</span><span class="fill">ready?</span></div>
+    <div class="foot">
+      <span class="cap">Filtayrich Productions LLC · New York</span>
+      <nav class="cap"><a href="https://www.instagram.com/filtayrich" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@filtayrichproductions" target="_blank" rel="noopener">YouTube</a><a href="#call">Book a call</a></nav>
+    </div>
+  </div>
 </footer>
 
 <script>
-  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
-  document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
-  document.querySelectorAll('a,button,.service-card,.work-item,.client-name').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='60px';ring.style.height='60px';});
-    el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';});
-  });
-  const reveals=document.querySelectorAll('.reveal');
-  new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1}).observe=function(el){IntersectionObserver.prototype.observe.call(this,el);};
-  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
-  reveals.forEach(el=>obs.observe(el));
-  function handleSubmit(e){e.preventDefault();const btn=e.target.querySelector('.form-submit');btn.textContent='✓ Sent — We\'ll Be in Touch';btn.style.background='#2a6a2a';btn.style.color='#a0f0a0';btn.disabled=true;}
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hover = matchMedia('(hover:hover)').matches;
+const M = n => 'media/' + n + '.jpg';
+
+if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+
+/* grain texture */
+try {
+  const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'); const d = x.createImageData(160, 160);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); document.getElementById('grain').style.setProperty('--noise', `url(${c.toDataURL()})`);
+} catch {}
+
+/* HERO: three cameras, cross-cut */
+const sets = [['v-soul','v-tonal-run','v-goodform','v-tara','v-iheart'], ['w-rocnation','v-brompton','w-fevertree','v-today','v-bgc'], ['v-tonal-live','v-lvtd','w-footlocker','v-elevate','v-brothers']].map(a => a.map(M));
+const panels = [...document.querySelectorAll('#tri .panel')];
+panels.forEach((p, i) => sets[i].forEach((src, k) => { const im = new Image(); im.src = src; im.alt = ''; if (k === 0) im.className = 'on'; p.prepend(im); }));
+const idx = [0, 0, 0];
+function cut(i, flash) {
+  const p = panels[i], imgs = [...p.querySelectorAll('img')].reverse();
+  imgs[idx[i]].classList.remove('on'); idx[i] = (idx[i] + 1) % imgs.length;
+  const n = imgs[idx[i]]; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on');
+  if (flash) { p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }
+}
+const teases = ['Filtayrich Productions · New York · Est. 2013', 'Creative strategy', 'Cinematic production', 'Content built to perform'];
+let beat = 0;
+if (!reduce) setInterval(() => {
+  beat++;
+  const i = beat % 3; cut(i, beat % 4 === 0);
+  if (beat % 3 === 0) document.getElementById('tease').textContent = teases[(beat / 3) % teases.length];
+}, 1400);
+
+/* reel counter: 35mm runs 16 frames to the foot */
+const feet = document.getElementById('feet'), frames = document.getElementById('frames');
+function tick() {
+  const p = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+  const t = Math.round(p * 16000); feet.textContent = String(Math.floor(t / 16)).padStart(4, '0'); frames.textContent = String(t % 16).padStart(2, '0');
+}
+addEventListener('scroll', tick, { passive: true }); tick();
+
+/* light leak when a new reel starts */
+const leak = document.getElementById('leak');
+if (!reduce && 'IntersectionObserver' in window) {
+  const seen = new WeakSet();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target)) { seen.add(e.target); leak.classList.remove('go'); void leak.offsetWidth; leak.classList.add('go'); } }), { threshold: .25 });
+  document.querySelectorAll('[data-leak]').forEach(s => io.observe(s));
+  /* count-up proof (resting state already shows the final numbers) */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = +el.dataset.n, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
+    const st = t => { const p = Math.min(1, (t - t0) / 1200), v = Math.max(1, Math.round(end * (1 - Math.pow(1 - p, 3)))); el.innerHTML = pre + v + '<i>' + suf.replace(/^M/, '') + '</i>'; if (suf.startsWith('M')) el.innerHTML = pre + v + 'M<i>+</i>'; if (p < 1) requestAnimationFrame(st); };
+    requestAnimationFrame(st);
+  }), { threshold: .6 });
+  document.querySelectorAll('[data-n]').forEach(el => cio.observe(el));
+}
+
+/* FEED phone */
+const feed = [
+  { src: M('v-tonal-run'), who: 'tonal', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/C2STrJ5uSu6/' },
+  { src: M('v-iheart'), who: 'tonal', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/C501ed1L1Rh/' },
+  { src: M('v-brompton'), who: 'brompton', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/DBwtn3VvZU2/' },
+  { src: M('v-goodform'), who: 'goodform studios', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/C-X3oUGvPko/' },
+  { src: M('v-today'), who: 'tonal', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/C5zQJ0LLiIu/' },
+  { src: M('v-tara'), who: 'tara reid', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/CfwSV0tPMqX/' },
+  { src: M('v-bgc'), who: 'black girls can', cta: 'Watch the reel', url: 'https://www.instagram.com/reel/DJefrTlNnZR/' },
+];
+const ft = document.getElementById('ftrack'), fb = document.getElementById('fbars'), fcta = document.getElementById('fcta'), heart = document.getElementById('heart');
+feed.forEach((a, i) => { const d = document.createElement('div'); d.className = 'ad'; d.style.top = (i * 100) + '%';
+  let m; if (a.vid) { m = document.createElement('video'); m.src = 'media/' + a.vid + '.mp4'; m.poster = 'media/sizzle-poster.jpg'; m.muted = true; m.loop = true; m.playsInline = true; m.setAttribute('playsinline', ''); m.autoplay = !reduce; m.setAttribute('aria-label', 'Filtayrich highlight reel'); }
+  else { m = new Image(); m.src = a.src; m.alt = 'Ad creative for ' + a.who; m.loading = 'lazy'; }
+  d.append(m); ft.append(d); fb.append(document.createElement('i')); });
+const fwho = document.getElementById('fwho'), fav = document.getElementById('fav');
+let fi = 0, ftimer, fstart = performance.now();
+const DUR = 3200, durOf = i => feed[i].vid ? 12400 : DUR;
+function show(n) {
+  fi = (n + feed.length) % feed.length; ft.style.transform = `translateY(${-fi * 100}%)`; fcta.textContent = feed[fi].cta; document.getElementById('fctaLink').href = feed[fi].url; fwho.textContent = feed[fi].who; fav.textContent = feed[fi].who[0];
+  heart.classList.remove('hit'); fstart = performance.now();
+  [...fb.children].forEach((b, k) => b.style.setProperty('--p', k < fi ? 1 : 0));
+}
+function frame(t) {
+  const p = Math.min(1, (t - fstart) / durOf(fi)); const b = fb.children[fi]; if (b) b.style.setProperty('--p', p);
+  if (!reduce && p >= 1) show(fi + 1);
+  requestAnimationFrame(frame);
+}
+show(0); requestAnimationFrame(frame);
+document.getElementById('fnext').onclick = () => show(fi + 1);
+document.getElementById('fprev').onclick = () => show(fi - 1);
+const like = () => { heart.classList.remove('hit'); void heart.getBoundingClientRect(); heart.classList.add('hit'); };
+document.getElementById('flike').onclick = like;
+document.getElementById('phone').addEventListener('dblclick', like);
+let ty = null; const ph = document.getElementById('phone');
+ph.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+ph.addEventListener('touchend', e => { if (ty == null) return; const dy = e.changedTouches[0].clientY - ty; if (Math.abs(dy) > 40) show(fi + (dy < 0 ? 1 : -1)); ty = null; });
+ph.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > 30) { e.preventDefault(); show(fi + (e.deltaY > 0 ? 1 : -1)); } }, { passive: false });
+
+/* GRADE slider */
+const gb = document.getElementById('gradeBox'), gr = document.getElementById('gradeRange');
+const setX = v => gb.style.setProperty('--x', v + '%');
+gr.addEventListener('input', () => setX(gr.value));
+if (!reduce && 'IntersectionObserver' in window) {
+  const gio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; gio.disconnect(); const t0 = performance.now();
+    const st = t => { const p = Math.min(1, (t - t0) / 1600); const v = 50 + Math.sin(p * Math.PI * 2) * 30 * (1 - p); setX(v); gr.value = v; if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }), { threshold: .6 });
+  gio.observe(gb);
+}
+
+/* REEL: drag to scrub, wheel scrolls sideways */
+const rt = document.getElementById('rtrack'), pos = document.getElementById('reelPos');
+const vis = () => [...rt.children].filter(b => !b.hidden);
+let down = false, sx = 0, sl = 0, moved = false;
+rt.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = rt.scrollLeft; rt.classList.add('drag'); });
+addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 3) moved = true; rt.scrollLeft = sl - dx; });
+addEventListener('pointerup', () => { down = false; rt.classList.remove('drag'); });
+rt.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
+rt.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { const max = rt.scrollWidth - rt.clientWidth; if ((e.deltaY > 0 && rt.scrollLeft < max - 2) || (e.deltaY < 0 && rt.scrollLeft > 2)) { e.preventDefault(); rt.scrollLeft += e.deltaY; } } }, { passive: false });
+const updPos = () => { const kids = vis(); let k = 0; for (let i = 0; i < kids.length; i++) { if (kids[i].offsetLeft - rt.scrollLeft <= 40) k = i; } pos.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(kids.length).padStart(2, '0'); };
+rt.addEventListener('scroll', updPos, { passive: true }); updPos();
+document.querySelectorAll('.chips button').forEach(c => c.addEventListener('click', () => {
+  const f = c.dataset.f; document.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === c));
+  [...rt.children].forEach(b => { b.hidden = !(f === 'all' || (f === 'feat' ? b.dataset.feat === '1' : b.dataset.cat === f)); });
+  rt.scrollLeft = 0; updPos(); leak.classList.remove('go'); void leak.offsetWidth; leak.classList.add('go');
+}));
+
+/* viewfinder cursor over media */
+const vf = document.getElementById('vf');
+if (hover && !reduce) {
+  let mx = 0, my = 0, x = 0, y = 0;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('pointerover', e => vf.classList.toggle('on', !!e.target.closest('.fr, .fmt, .phone, .portrait, #tri, .grade')));
+  (function f() { x += (mx - x) * .22; y += (my - y) * .22; vf.style.transform = `translate(${x - 43}px,${y - 29}px)`; requestAnimationFrame(f); })();
+}
+
+/* budget dial */
+const tiers = [
+  { b: 'b1', amt: '$850', vt: '$850 a day', when: 'Book a day', name: 'the day rate.', fit: 'One director, full kit, shot right.', list: [['On set', 'Up to 8 hours'], ['Kit', 'Cinema camera, light, sound'], ['You get', 'Raw footage in 24 hours']] },
+  { b: 'b2', amt: '$2.5K', vt: '$2,500', when: 'About 2 weeks', name: 'the social launch.', fit: 'One shoot. A hero film and a month of posts.', list: [['Shoot', 'One day, concept to cut'], ['You get', 'Hero film + 6 social edits'], ['Finish', 'Captions, grade, music']] },
+  { b: 'b3', amt: '$5–10K', vt: '$5K to $10K', when: '2–3 weeks', name: 'a strong start.', fit: 'A bigger idea, and enough ads to learn what works.', list: [['Shoot', 'Full day, small crew'], ['You get', 'Hero film + 8–10 ads'], ['Hooks', '3–4 to test']] },
+  { b: 'b4', run: true, vt: '$10K to $50K and up', when: 'Scoped to you', name: 'campaigns & beyond.', fit: 'From a full launch to your ongoing creative team.', list: [['Shoot', 'Multi-day, full production crew'], ['You get', 'Campaigns, cutdowns, social'], ['Or', 'A monthly partnership']] },
+];
+const dial = document.getElementById('dial'), amt = document.getElementById('dAmt'), lab = document.getElementById('dLab');
+let raf = 0;
+function runUp() {
+  cancelAnimationFrame(raf);
+  lab.textContent = 'From $10K up to';
+  if (reduce) { amt.innerHTML = '$50K<span class="plus">+</span>'; return; }
+  const t0 = performance.now(), dur = 1500;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    amt.textContent = '$' + Math.round(10 + 40 * e) + 'K';
+    if (p < 1) raf = requestAnimationFrame(step);
+    else amt.innerHTML = '$50K<span class="plus">+</span>';
+  };
+  raf = requestAnimationFrame(step);
+}
+function setDial(k, anim) {
+  const t = tiers[k], max = tiers.length - 1;
+  dial.style.setProperty('--fill', (k / max * 100) + '%'); dial.setAttribute('aria-valuetext', t.vt);
+  if (t.run) runUp(); else { cancelAnimationFrame(raf); lab.textContent = 'Investing around'; amt.textContent = t.amt; }
+  const fill = () => {
+    document.getElementById('dWhen').textContent = t.when; document.getElementById('dName').textContent = t.name; document.getElementById('dFit').textContent = t.fit; document.getElementById('dList').textContent = '';
+    t.list.forEach(([a, b]) => { const li = document.createElement('li'), x = document.createElement('span'), y = document.createElement('span'); x.textContent = a; y.textContent = b; li.append(x, y); document.getElementById('dList').append(li); });
+  };
+  const f = document.querySelectorAll('.scope .fade');
+  if (!anim || reduce) return fill();
+  f.forEach(e => e.style.opacity = 0); setTimeout(() => { fill(); f.forEach(e => e.style.opacity = 1); }, 160);
+}
+dial.addEventListener('input', () => setDial(+dial.value, true)); setDial(1);
+document.getElementById('dGo').addEventListener('click', () => { const r = document.getElementById(tiers[+dial.value].b); if (r) r.checked = true; });
+
+/* THEATER: open a reel frame */
+const WORK = [
+  {"t": "tonal.", "c": "Fitness · Brand social", "m": "1M+ views", "sub": "10K+ likes a video", "shape": "v", "img": "v-tonal-run", "case": "https://filtayrich.com/work/tonal.html", "yt": "MZn6gx-nQmk", "d": "Six months of social content for Tonal that actually moved the needle: over a million views and real community in the comments.", "social": "https://www.instagram.com/reel/C2STrJ5uSu6/", "cat": "performance", "feat": true, "brief": "Social content for seven Tonal coaches that felt real, not cold and over-polished.", "role": "Director, camera, editor and content strategist on a 6-month contract.", "result": "1M+ views, with 10K+ likes and 600+ comments per video on average."},
+  {"t": "roc nation.", "c": "Music · Music video", "m": "debut.", "sub": "2 videos · 2 days", "shape": "w", "img": "w-rocnation", "case": "https://filtayrich.com/work/rocnation.html", "yt": "4fscRZ_Fnhg", "d": "Two music videos in two days for a debut Roc Nation artist release that had to be exactly right.", "social": "", "cat": "music", "feat": true, "brief": "Kayne the Lovechild's debut on Roc Nation: two music videos in two days, with no margin for error.", "role": "Producer, project manager, crew and logistics.", "result": "Both videos delivered on time, on budget and on brand."},
+  {"t": "soul in the horn.", "c": "Music · Culture", "m": "", "sub": "", "shape": "v", "img": "v-soul", "d": "Artist-led visual storytelling. Warm light, close frames, and a room full of feeling.", "social": "https://www.instagram.com/reel/DH3qIO2AF6_/", "cat": "music", "feat": true},
+  {"t": "knicks × extra butter.", "c": "Sports · Apparel collab", "m": "75th.", "sub": "MSG installation", "shape": "w", "vid": "knicks", "case": "https://filtayrich.com/work/knicks.html", "vm": "668379318", "d": "A 75th anniversary campaign with Extra Butter and Mitchell & Ness that landed in a pop-up and on the walls of Madison Square Garden.", "social": "", "cat": "campaign", "feat": true, "brief": "Bring the Extra Butter × Mitchell & Ness Knicks 75th capsule to life in-store and at the Garden.", "role": "Director, DP, editor and music supervision.", "result": "One story that lived in a boutique pop-up and on the walls of Madison Square Garden."},
+  {"t": "brompton.", "c": "Product · Social ad", "m": "", "sub": "", "shape": "v", "img": "v-brompton", "d": "Product-led social storytelling for a bike built for the city.", "social": "https://www.instagram.com/reel/DBwtn3VvZU2/", "cat": "performance", "feat": true},
+  {"t": "truebill.", "c": "Fintech · Acquisition", "m": "$1M+", "sub": "ad spend scaled", "shape": "w", "vid": "truebill", "case": "https://filtayrich.com/work/truebill.html", "yt": "KVHm4KCVOyA", "d": "Emotion-first acquisition ads with animated app walkthroughs. One ad's click-through rate was so strong that Truebill kept raising the spend past a million dollars.", "social": "", "cat": "performance", "feat": true, "brief": "Make money stress feel human, then show the way out.", "role": "Editor, animator and content strategist on a weekly cadence.", "result": "An ad with a CTR so strong Truebill scaled it with $1M+ in paid spend. It still runs today as Rocket Money."},
+  {"t": "tara reid.", "c": "Founder story", "m": "", "sub": "", "shape": "v", "img": "v-tara", "d": "A founder portrait series that makes the vision visible.", "social": "https://www.instagram.com/reel/CfwSV0tPMqX/", "cat": "founder", "feat": true},
+  {"t": "chef roblé & co.", "c": "Food & lifestyle · Retainer", "m": "7+ brands", "sub": "one retainer", "shape": "w", "vid": "roble", "case": "https://filtayrich.com/work/chefrob.html", "vm": "601601948", "d": "A rolling production retainer for one of New York’s most recognizable chefs, with Fever-Tree and six more brand partners.", "social": "", "cat": "campaign", "feat": true, "brief": "A celebrity chef with seven brand partners needed one production team to match.", "role": "Producer, director, DP, editor and music supervision on a rolling retainer.", "result": "Commercials for Bacardi, Weber, Jameson, Fever-Tree, Target and more."},
+  {"t": "goodform studios.", "c": "Fitness · Social", "m": "", "sub": "", "shape": "v", "img": "v-goodform", "d": "Street-level strength content with the energy of the session.", "social": "https://www.instagram.com/reel/C-X3oUGvPko/", "cat": "performance", "feat": false},
+  {"t": "aaptiv.", "c": "Fitness tech · Growth", "m": "10k → 100k", "sub": "subscribers · 4 months", "shape": "w", "img": "w-aaptiv", "case": "https://filtayrich.com/work/aaptiv.html", "vm": "601539454", "d": "10,000 subscribers to 100,000 in four months, two full rebrands, and investment attention from Disney, Amazon and Warner Music Group.", "social": "", "cat": "performance", "feat": true, "brief": "Sell audio fitness to people who need to see it before they hear it.", "role": "Creative lead, director, DP and editor. Led two full rebrands.", "result": "10K to 100K members in four months, and investment from Disney, Amazon and Warner Music Group."},
+  {"t": "tonal × today.", "c": "Live TV", "m": "", "sub": "", "shape": "v", "img": "v-today", "d": "Live segment production on the TODAY show set.", "social": "https://www.instagram.com/reel/C5zQJ0LLiIu/", "cat": "live", "feat": false},
+  {"t": "lose it!", "c": "Health · Paid social", "m": "20+ ads", "sub": "in 2 shoot days", "shape": "w", "img": "w-loseit", "case": "https://filtayrich.com/work/loseit.html", "yt": "qnbHJ2yMBNY", "d": "More than 20 skits and animated videos from two shoot days, built for acquisition across platforms.", "social": "", "cat": "performance", "feat": true, "brief": "Make weight loss feel less heavy, and downloading the app feel obvious.", "role": "Concept, scripts, casting, production and post.", "result": "20+ skits and animated ads in four weeks, cut for every platform."},
+  {"t": "lvtd.", "c": "Podcast · Multi-cam", "m": "", "sub": "", "shape": "v", "img": "v-lvtd", "d": "Multi-camera podcast production and the social cuts that carry it.", "social": "https://www.instagram.com/reel/C53ERaqO8Gs/", "cat": "founder", "feat": true},
+  {"t": "ccnyc × foot locker.", "c": "Retail · Brand films", "m": "nyc.", "sub": "designer films + doc", "shape": "w", "img": "w-footlocker", "case": "https://filtayrich.com/work/footlocker.html", "yt": "qhAZMkoq14U", "d": "Brand films for emerging NYC designers, plus a behind-the-scenes documentary that captured the whole thing.", "social": "", "cat": "campaign", "feat": true, "brief": "Give emerging NYC designers in the LEED program a real platform.", "role": "Director, camera, editor and music supervision across two rounds.", "result": "A brand film for every designer, plus a documentary of the program."},
+  {"t": "elevate.", "c": "Event film", "m": "", "sub": "", "shape": "v", "img": "v-elevate", "d": "Live event production and recap content that carries the energy beyond the room.", "social": "https://www.instagram.com/reel/C5BdXQjrdSU/", "cat": "live", "feat": true},
+  {"t": "stories for my brothers.", "c": "Documentary", "m": "", "sub": "", "shape": "v", "img": "v-brothers", "d": "People-first documentary storytelling from the neighborhood up.", "social": "https://www.instagram.com/reel/C7Hkrt6xi7W/", "cat": "live", "feat": true},
+  {"t": "tonal × iheartradio.", "c": "Experiential · Live", "m": "", "sub": "", "shape": "v", "img": "v-iheart", "d": "Live brand moments and social coverage from the iHeartRadio studio.", "social": "https://www.instagram.com/reel/C501ed1L1Rh/", "cat": "live", "feat": false},
+  {"t": "black girls can.", "c": "Community · Social", "m": "", "sub": "", "shape": "v", "img": "v-bgc", "d": "Community-first content with the energy of the room.", "social": "https://www.instagram.com/reel/DJefrTlNnZR/", "cat": "live", "feat": true},
+  {"t": "tonal live.", "c": "Event · Community", "m": "", "sub": "", "shape": "v", "img": "v-tonal-live", "d": "In-person Tonal community events, captured for social.", "social": "https://www.instagram.com/reel/DIRLDvBg0lD/", "cat": "live", "feat": false},
+  {"t": "melani moi.", "c": "Founder story · Education", "m": "", "sub": "", "shape": "w", "img": "w-melani", "d": "Personal brand and business storytelling for the founder of SlayAcademy.", "social": "https://www.instagram.com/p/CR7T_qfDCc8/", "cat": "founder", "feat": false},
+  {"t": "colorstrology.", "c": "Author · Book launch", "m": "", "sub": "", "shape": "v", "img": "v-colorstrology", "d": "Launch content for the author of Colorstrology, built around real moments with readers.", "social": "https://www.instagram.com/reel/DO_ZL6mEXlY/", "cat": "founder", "feat": false},
+  {"t": "art yuppies.", "c": "Culture · Studio Museum", "m": "", "sub": "", "shape": "w", "img": "w-artyuppies", "d": "A culture series inside the Studio Museum in Harlem.", "social": "https://www.instagram.com/reel/DWzKnQcjmpu/", "cat": "live", "feat": false}
+];
+const th = document.createElement('div'); th.className = 'theater'; th.setAttribute('role', 'dialog'); th.setAttribute('aria-modal', 'true'); th.setAttribute('aria-label', 'Project');
+th.innerHTML = '<span class="bar t"></span><span class="bar b"></span><button class="th-close" type="button">CLOSE ✕</button><div class="th-grid"><div class="th-stage"><div class="th-screen"></div></div><div class="th-info"><p class="cap g" data-f="c"></p><h3 data-f="t"></h3><p class="m" data-f="m"></p><p data-f="d"></p><dl class="th-dl" data-f="dl"></dl><div class="th-actions"></div></div></div><div class="th-nav"><button type="button" data-d="-1">← PREV</button><span data-f="n"></span><button type="button" data-d="1">NEXT →</button></div>';
+document.body.append(th);
+const scr = th.querySelector('.th-screen'), act = th.querySelector('.th-actions'), F2 = f => th.querySelector(`[data-f="${f}"]`);
+let cur = -1, lastFocus = null;
+function embedSrc(w) {
+  if (w.yt) return `https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  if (w.vm) return `https://player.vimeo.com/video/${w.vm}?autoplay=1&byline=0&title=0&portrait=0`;
+  if (w.mp4) return w.mp4; return '';
+}
+function fill(i) {
+  cur = i; const w = WORK[cur];
+  scr.className = 'th-screen ' + w.shape; scr.textContent = '';
+  const m = w.vid ? Object.assign(document.createElement('video'), { src: 'media/' + w.vid + '.mp4', poster: 'media/' + w.vid + '-poster.jpg', muted: true, loop: true, autoplay: !reduce, playsInline: true }) : Object.assign(new Image(), { src: 'media/' + w.img + '.jpg', alt: w.t });
+  scr.append(m); const tc = document.createElement('span'); tc.className = 'tc'; tc.textContent = 'FILTAYRICH'; scr.append(tc);
+  const src = embedSrc(w);
+  if (src) { const pl = document.createElement('button'); pl.type = 'button'; pl.className = 'play'; pl.setAttribute('aria-label', 'Play ' + w.t);
+    pl.onclick = () => { let el; if (/\.mp4$/.test(src)) { el = Object.assign(document.createElement('video'), { src, controls: true, autoplay: true, playsInline: true }); } else { el = document.createElement('iframe'); el.src = src; el.allow = 'autoplay; fullscreen; picture-in-picture'; el.allowFullscreen = true; el.title = w.t; } scr.textContent = ''; scr.append(el); };
+    scr.append(pl); }
+  F2('c').textContent = w.c; F2('t').textContent = w.t;
+  const dl = F2('dl'); dl.textContent = ''; [['The brief', w.brief], ['Our role', w.role], ['The result', w.result]].forEach(([k, v]) => { if (!v) return; const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.append(d); }); dl.hidden = !dl.children.length; const mm = F2('m'); mm.textContent = w.m || ''; if (w.sub) { const sm = document.createElement('small'); sm.className = 'cap'; sm.style.cssText = 'display:block;margin-top:10px;color:var(--cream);opacity:.7'; sm.textContent = w.sub; mm.append(sm); } F2('d').textContent = w.d; const vl = vis().map(b => +b.dataset.i), vp = vl.indexOf(cur); F2('n').textContent = String(vp + 1).padStart(2, '0') + ' / ' + String(vl.length).padStart(2, '0');
+  act.textContent = '';
+  const add = (label, href, cls) => { const a = document.createElement('a'); a.className = 'btn' + (cls ? ' ' + cls : ''); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = label + ' <span class="arr">↗</span>'; act.append(a); };
+  if (w.social) add('Watch the post', w.social);
+  if (w.case) add('Read the case', w.case, w.social ? 'ghost' : '');
+  const b = document.createElement('a'); b.className = 'btn ghost'; b.href = '#call'; b.innerHTML = 'Make one like this'; b.onclick = () => close(); act.append(b);
+}
+function open(i, fromEl) {
+  lastFocus = document.activeElement; fill(i); th.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+  if (fromEl && !reduce) {
+    const r = fromEl.getBoundingClientRect(), g = document.createElement('div'); g.className = 'ghost-fly';
+    Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    const media = fromEl.querySelector('img,video').cloneNode(); if (media.tagName === 'VIDEO') { media.muted = true; media.autoplay = true; } g.append(media); document.body.append(g);
+    scr.style.opacity = 0;
+    requestAnimationFrame(() => { const t = scr.getBoundingClientRect(); requestAnimationFrame(() => Object.assign(g.style, { left: t.left + 'px', top: t.top + 'px', width: t.width + 'px', height: t.height + 'px' })); });
+    setTimeout(() => { scr.style.opacity = 1; g.remove(); }, 680);
+  }
+  requestAnimationFrame(() => th.classList.add('on'));
+  leak.classList.remove('go'); void leak.offsetWidth; leak.classList.add('go');
+  th.querySelector('.th-close').focus();
+}
+function close() { th.classList.remove('on', 'open'); scr.textContent = ''; document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+rt.querySelectorAll('button.fr').forEach(b => b.addEventListener('click', e => { if (moved) return; open(+b.dataset.i, b); }));
+th.querySelector('.th-close').onclick = close;
+const nav = d => { const vl = vis().map(b => +b.dataset.i); const p = vl.indexOf(cur); fill(vl[(p + d + vl.length) % vl.length]); };
+th.querySelectorAll('.th-nav button').forEach(b => b.onclick = () => nav(+b.dataset.d));
+addEventListener('keydown', e => { if (!th.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1);
+  if (e.key === 'Tab') { const f = [...th.querySelectorAll('button,a,iframe')]; if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+
+/* copy */
+async function copyText(text, btn, node) {
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, copy now'; }
+  setTimeout(() => btn.textContent = old, 1800);
+}
+document.getElementById('copyEmail').addEventListener('click', e => copyText('hello@filtayrich.com', e.currentTarget, document.getElementById('email')));
+
+/* call sheet */
+/* SETUP: paste your form endpoint (e.g. https://formspree.io/f/xxxxabcd) and your Google Calendar booking page link here. Left empty, the sheet falls back to email. */
+const FORM_ENDPOINT = 'https://formspree.io/f/mdezkdlo';
+const BOOKING_URL = 'https://calendar.app.google/n7e2yJNYR7ND9V2z9';
+const form = document.getElementById('briefForm');
+const qs = [...form.querySelectorAll('.q')], bars = [...form.querySelectorAll('.progress i')];
+const back = document.getElementById('back'), next = document.getElementById('next'), err = document.getElementById('err'), navEl = document.getElementById('formNav'), scene = document.getElementById('sceneNo');
+let step = 0;
+const val = n => (form.elements[n]?.value || '').trim();
+const picked = n => form.querySelector(`[name=${n}]:checked`)?.value || '';
+const checks = [
+  () => picked('lane') ? '' : 'Pick one. "Not sure yet" works too.',
+  () => val('brand') ? '' : 'Add a brand, artist or speaker name.',
+  () => '',
+  () => picked('budget') ? '' : 'Choose a budget range.',
+  () => /.+@.+\..+/.test(val('email')) ? '' : 'Add an email we can reply to.',
+];
+const rows = () => [['Project', picked('lane')], ['Name', val('name') || '—'], ['Brand', val('brand')], ['Link', val('link') || '—'], ['Challenge', val('challenge') || '—'], ['Budget', picked('budget')], ['Email', val('email')], ['Timing', val('when') || '—']];
+function go(n) {
+  step = n; qs.forEach(q => q.hidden = +q.dataset.step !== n);
+  bars.forEach((b, i) => b.classList.toggle('on', i <= Math.min(n, 4)));
+  back.hidden = n === 0 || n === 5; navEl.hidden = n === 5;
+  scene.textContent = n === 5 ? 'Wrap' : `${n + 1} / 5`;
+  next.innerHTML = n === 4 ? 'Wrap it <span class="arr">→</span>' : 'Next scene <span class="arr">→</span>';
+  err.textContent = '';
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const m = checks[step]?.(); if (m) { err.textContent = m; return; }
+  if (step === 4) { const dl = document.getElementById('summary'); dl.textContent = '';
+    rows().forEach(([k, v]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.append(d); }); }
+  if (step === 4 && FORM_ENDPOINT) {
+    const data = Object.fromEntries(rows()); data._subject = 'Call sheet: ' + (val('brand') || 'New project'); data._replyto = val('email'); data.source = 'filtayrich.com call sheet';
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(r => { if (r.ok) { document.getElementById('sentMsg').hidden = false; document.getElementById('sendBrief').hidden = true; } }).catch(() => {});
+  }
+  if (step === 4 && BOOKING_URL) { const bb = document.getElementById('bookBtn'); bb.href = BOOKING_URL; bb.hidden = false; }
+  if (step === 4) { const body = 'FILTAYRICH CALL SHEET\n' + rows().map(([k, v]) => `${k}: ${v}`).join('\n'); document.getElementById('sendBrief').href = 'mailto:hello@filtayrich.com?subject=' + encodeURIComponent('Call sheet: ' + (val('brand') || 'New project')) + '&body=' + encodeURIComponent(body); }
+  go(step + 1);
+});
+back.addEventListener('click', () => go(Math.max(0, step - 1)));
+document.getElementById('restart').addEventListener('click', () => { form.reset(); go(0); });
+document.getElementById('copyBrief').addEventListener('click', e => copyText('FILTAYRICH CALL SHEET\n' + rows().map(([k, v]) => `${k}: ${v}`).join('\n'), e.currentTarget, document.getElementById('summary')));
+})();
 </script>
+
 </body>
 </html>
